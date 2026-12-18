@@ -231,7 +231,7 @@ FinOps Certified FOCUS v1.2 Conformant runs through the FinOps Foundation (conta
 
 ---
 
-Written by Beau Nelford, FOCUS Technical Community Architect, acting in a personal and community capacity. This is an unofficial community report based on public documentation. It is not a FOCUS or FinOps Foundation deliverable.
+Written by Beau Nelford. This is an unofficial community report based on public documentation. It is not a FOCUS or FinOps Foundation deliverable.
 
 Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Product names and marks belong to their owners.
 

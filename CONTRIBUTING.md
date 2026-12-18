@@ -4,14 +4,14 @@ Thanks for helping make these reports more accurate. These are unofficial commun
 
 ## Propose a correction
 
-1. Open a [vendor correction issue](https://github.com/beau-finopsorg/focus-gap-analyses/issues/new?template=vendor-correction.yml), or send a pull request that edits the report.
+1. Open a [vendor correction issue](https://github.com/bnelford/focus-gap-analyses/issues/new?template=vendor-correction.yml), or send a pull request that edits the report.
 2. Name the report and its "Analysis run" date.
 3. Say what is wrong and link public evidence.
 4. Propose the corrected text.
 
 ## Propose a new analysis
 
-Open a [new data generator issue](https://github.com/beau-finopsorg/focus-gap-analyses/issues/new?template=new-data-generator.yml) first. A pull request with a draft report is welcome after that.
+Open a [new data generator issue](https://github.com/bnelford/focus-gap-analyses/issues/new?template=new-data-generator.yml) first. A pull request with a draft report is welcome after that.
 
 ## Rules
 

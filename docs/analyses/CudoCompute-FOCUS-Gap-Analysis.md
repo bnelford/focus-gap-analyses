@@ -1,7 +1,7 @@
 ---
 title: "Cudo Compute & FOCUS: Data Generator Gap Analysis | Gap analyses | FOCUS community (unofficial)"
-url: "https://beau-finopsorg.github.io/focus-gap-analyses/analyses/CudoCompute-FOCUS-Gap-Analysis.html"
-source: "https://github.com/beau-finopsorg/focus-gap-analyses/blob/main/analyses/CudoCompute-FOCUS-Gap-Analysis.md"
+url: "https://bnelford.github.io/focus-gap-analyses/analyses/CudoCompute-FOCUS-Gap-Analysis.html"
+source: "https://github.com/bnelford/focus-gap-analyses/blob/main/analyses/CudoCompute-FOCUS-Gap-Analysis.md"
 ---
 
 # Cudo Compute & FOCUS: Data Generator Gap Analysis
@@ -210,7 +210,7 @@ FOCUS conformance for data generators runs through the FinOps Foundation. Contac
 
 ---
 
-Written by Beau Nelford, FOCUS Technical Community Architect, acting in a personal and community capacity. This is an unofficial community report based on public documentation. It is not a FOCUS or FinOps Foundation deliverable.
+Written by Beau Nelford. This is an unofficial community report based on public documentation. It is not a FOCUS or FinOps Foundation deliverable.
 
 Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Product names and marks belong to their owners.
 

@@ -1,7 +1,7 @@
 ---
 title: "GitLab & FOCUS: Data Generator Gap Analysis | Gap analyses | FOCUS community (unofficial)"
-url: "https://beau-finopsorg.github.io/focus-gap-analyses/analyses/GitLab-FOCUS-Gap-Analysis.html"
-source: "https://github.com/beau-finopsorg/focus-gap-analyses/blob/main/analyses/GitLab-FOCUS-Gap-Analysis.md"
+url: "https://bnelford.github.io/focus-gap-analyses/analyses/GitLab-FOCUS-Gap-Analysis.html"
+source: "https://github.com/bnelford/focus-gap-analyses/blob/main/analyses/GitLab-FOCUS-Gap-Analysis.md"
 ---
 
 # GitLab & FOCUS: Data Generator Gap Analysis
@@ -179,7 +179,7 @@ Contact `member-cert@finops.org` for the RFI. Document dual ChargeCategory and 1
 
 ---
 
-Written by Beau Nelford, FOCUS Technical Community Architect, acting in a personal and community capacity. This is an unofficial community report based on public documentation. It is not a FOCUS or FinOps Foundation deliverable.
+Written by Beau Nelford. This is an unofficial community report based on public documentation. It is not a FOCUS or FinOps Foundation deliverable.
 
 Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Product names and marks belong to their owners.
 

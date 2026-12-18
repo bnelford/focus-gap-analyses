@@ -1,11 +1,11 @@
 # FOCUS gap analyses
 
 [![Unofficial community project](https://img.shields.io/badge/unofficial-community%20project-c5f24a?labelColor=0a0a0b)](DISCLAIMER.md)
-[![Website](https://img.shields.io/website?url=https%3A%2F%2Fbeau-finopsorg.github.io%2Ffocus-gap-analyses%2F&label=site)](https://beau-finopsorg.github.io/focus-gap-analyses/)
+[![Website](https://img.shields.io/website?url=https%3A%2F%2Fbnelford.github.io%2Ffocus%2Ffocus-gap-analyses%2F&label=site)](https://bnelford.github.io/focus-gap-analyses/)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-555)](LICENSE)
 [![Docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-555)](LICENSE-DOCS)
-[![Last commit](https://img.shields.io/github/last-commit/beau-finopsorg/focus-gap-analyses)](https://github.com/beau-finopsorg/focus-gap-analyses/commits/main)
-[![Open issues](https://img.shields.io/github/issues/beau-finopsorg/focus-gap-analyses)](https://github.com/beau-finopsorg/focus-gap-analyses/issues)
+[![Last commit](https://img.shields.io/github/last-commit/bnelford/focus-gap-analyses)](https://github.com/bnelford/focus-gap-analyses/commits/main)
+[![Open issues](https://img.shields.io/github/issues/bnelford/focus-gap-analyses)](https://github.com/bnelford/focus-gap-analyses/issues)
 
 Plain-language reports on how vendor billing and usage data lines up with the FinOps Open Cost and Usage Specification (FOCUS). The specification is published at https://focus.finops.org.
 
@@ -13,7 +13,7 @@ There are 99 reports. Each one has an "Analysis run" date and is based on public
 
 ## Website
 
-The reports are published at https://beau-finopsorg.github.io/focus-gap-analyses/. The landing page is the readiness scorecard. The by-company index and an HTML page for each of the 99 reports are on the same site. The unofficial disclaimer is on every page.
+The reports are published at https://bnelford.github.io/focus-gap-analyses/. The landing page is the readiness scorecard. The by-company index and an HTML page for each of the 99 reports are on the same site. The unofficial disclaimer is on every page.
 
 Every page has a Human | Machine toggle (`assets/agent-toggle.js`) that shows its Markdown. Each report's Markdown twin sits beside its HTML page, and `llms.txt` lists them all for agents.
 
@@ -25,7 +25,7 @@ python3 scripts/build_pages.py
 
 The script needs Python 3.9+ and the `markdown` package. It rebuilds `docs/` from scratch and exits non-zero if a report is missing a page or an internal link is broken.
 
-Pages use the [bf design system](https://github.com/beau-finopsorg/bf-design-system) (v1.1). `design/bf.css` and `design/bf.js` are copies; update them from that repo, not here. The shared notice, nav, and footer live in `scripts/build_pages.py`; the dashboard and by-company sources in `index/` mark where they go with `<!--bf:...-->` comments. Each report's readiness band is read from the dashboard scorecard, so ratings are set in one place.
+Pages use the [bf design system](https://github.com/bnelford/bf-design-system) (v1.1). `design/bf.css` and `design/bf.js` are copies; update them from that repo, not here. The shared notice, nav, and footer live in `scripts/build_pages.py`; the dashboard and by-company sources in `index/` mark where they go with `<!--bf:...-->` comments. Each report's readiness band is read from the dashboard scorecard, so ratings are set in one place.
 
 ## What's in the repo
 
@@ -45,7 +45,7 @@ Pages use the [bf design system](https://github.com/beau-finopsorg/bf-design-sys
 
 ## Who writes it
 
-Beau Nelford, FOCUS Technical Community Architect, acting in a personal and community capacity. This is a personal and community project under the Beau-finopsorg handle. See [DISCLAIMER.md](DISCLAIMER.md).
+Beau Nelford. This is a personal and community project under the Beau-finopsorg handle. See [DISCLAIMER.md](DISCLAIMER.md).
 
 ## Rating scale
 
@@ -61,7 +61,7 @@ Ratings are a reading of public documentation on the date shown in each report's
 
 Vendors and others can correct a report.
 
-1. Open a [vendor correction issue](https://github.com/beau-finopsorg/focus-gap-analyses/issues/new?template=vendor-correction.yml), or send a pull request.
+1. Open a [vendor correction issue](https://github.com/bnelford/focus-gap-analyses/issues/new?template=vendor-correction.yml), or send a pull request.
 2. Cite public sources: docs, a changelog, or a sample export.
 3. If you work for the vendor, say so.
 
@@ -69,7 +69,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Request a new analysis
 
-Open a [new data generator issue](https://github.com/beau-finopsorg/focus-gap-analyses/issues/new?template=new-data-generator.yml). Share the vendor's public documentation links and any public claim about the specification.
+Open a [new data generator issue](https://github.com/bnelford/focus-gap-analyses/issues/new?template=new-data-generator.yml). Share the vendor's public documentation links and any public claim about the specification.
 
 ## License
 
@@ -77,5 +77,5 @@ Code, scripts, and HTML/JS are under MIT ([LICENSE](LICENSE)). The written analy
 
 ## Sibling repos
 
-- https://github.com/beau-finopsorg/focus-ecosystem: a community link index.
-- https://github.com/beau-finopsorg/focus-tools: community reference tools, including schema maps and reference architectures.
+- https://github.com/bnelford/focus-ecosystem: a community link index.
+- https://github.com/bnelford/focus-tools: community reference tools, including schema maps and reference architectures.

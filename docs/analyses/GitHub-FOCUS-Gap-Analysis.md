@@ -1,7 +1,7 @@
 ---
 title: "GitHub as a FOCUS Data Generator: Compliance Gap Analysis | Gap analyses | FOCUS community (unofficial)"
-url: "https://beau-finopsorg.github.io/focus-gap-analyses/analyses/GitHub-FOCUS-Gap-Analysis.html"
-source: "https://github.com/beau-finopsorg/focus-gap-analyses/blob/main/analyses/GitHub-FOCUS-Gap-Analysis.md"
+url: "https://bnelford.github.io/focus-gap-analyses/analyses/GitHub-FOCUS-Gap-Analysis.html"
+source: "https://github.com/bnelford/focus-gap-analyses/blob/main/analyses/GitHub-FOCUS-Gap-Analysis.md"
 ---
 
 # GitHub as a FOCUS Data Generator: Compliance Gap Analysis
@@ -200,7 +200,7 @@ Out of scope for GitHub's model: commitment-discount use cases, capacity-reserva
 
 ---
 
-Written by Beau Nelford, FOCUS Technical Community Architect, acting in a personal and community capacity. This is an unofficial community report based on public documentation. It is not a FOCUS or FinOps Foundation deliverable.
+Written by Beau Nelford. This is an unofficial community report based on public documentation. It is not a FOCUS or FinOps Foundation deliverable.
 
 Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Product names and marks belong to their owners.
 

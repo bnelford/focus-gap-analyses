@@ -9,7 +9,7 @@ under docs/, which it empties and rebuilds on every run. Source files are
 never modified. No network calls, no git commands.
 
 Pages use the bf design system (design/bf.css and design/bf.js, copied from
-https://github.com/beau-finopsorg/bf-design-system). The shared chrome (head
+https://github.com/bnelford/bf-design-system). The shared chrome (head
 lines, unofficial notice, nav, footer) lives in this file. Index sources mark
 where it goes with <!--bf:head-->, <!--bf:notice-->, <!--bf:nav:KEY--> and
 <!--bf:footer-->. Each report's readiness band is read from the dashboard
@@ -39,8 +39,8 @@ try:
 except ImportError:
     sys.exit("error: the 'markdown' package is required (pip install markdown)")
 
-SITE_URL = "https://beau-finopsorg.github.io/focus-gap-analyses/"
-REPO_URL = "https://github.com/beau-finopsorg/focus-gap-analyses"
+SITE_URL = "https://bnelford.github.io/focus-gap-analyses/"
+REPO_URL = "https://github.com/bnelford/focus-gap-analyses"
 BLOB_URL = REPO_URL + "/blob/main/"
 TREE_URL = REPO_URL + "/tree/main/"
 EXPECTED_ANALYSES = 99
@@ -92,11 +92,11 @@ HEAD = """<meta name="theme-color" content="#0a0a0b">
 
 NOTICE = """<a class="bf-skip" href="#main">Skip to content</a>
 <aside class="bf-notice" role="note" aria-label="Unofficial project notice">
-  <b>Unofficial community project.</b> A personal and community project by Beau Nelford, FOCUS Technical Community Architect, acting in a personal and community capacity. Not an official FOCUS, FinOps Foundation, or Linux Foundation publication. If a report and the specification disagree, the specification is right. <a href="{base}DISCLAIMER.html">Disclaimer</a>
+  <b>Unofficial community project.</b> A personal and community project by Beau Nelford. Not an official FOCUS, FinOps Foundation, or Linux Foundation publication. If a report and the specification disagree, the specification is right. <a href="{base}DISCLAIMER.html">Disclaimer</a>
 </aside>"""
 
 # The footer and the head tags below follow the shared chrome that
-# beau-finopsorg.github.io/scripts/sync_chrome.py writes into the hand-built
+# focus/scripts/sync_chrome.py writes into the hand-built
 # sites. The first paragraph is this section's own note; the rest is standard.
 FOOTER = """<footer class="bf-footer">
   <div class="bf-wrap">
@@ -114,7 +114,7 @@ FOOTER = """<footer class="bf-footer">
 
 SITE_NAME = "FOCUS community (unofficial)"
 SECTION_TITLE = "Gap analyses | " + SITE_NAME
-OG_IMAGE = "https://beau-finopsorg.github.io/assets/og-default.png"
+OG_IMAGE = "https://bnelford.github.io/focus/assets/og-default.png"
 
 
 def social_meta(title: str, description: str, url: str) -> str:
@@ -162,14 +162,15 @@ NAV_ITEMS = (
 )
 
 # The shared FOCUS community nav. It mirrors SECTIONS in
-# beau-finopsorg.github.io/scripts/sync_chrome.py, which writes the same markup
+# focus/scripts/sync_chrome.py, which writes the same markup
 # into the hand-built sites; change the two together.
-ROOT_URL = "https://beau-finopsorg.github.io/"
+SITE_BASE = "https://bnelford.github.io/"
+ROOT_URL = SITE_BASE + "focus/"
 SUITE_SECTIONS = (
-    ("explainers", "Explainers", ROOT_URL + "focus-explainers/"),
-    ("tools", "Tools", ROOT_URL + "focus-tools/"),
-    ("gap-analyses", "Gap analyses", ROOT_URL + "focus-gap-analyses/"),
-    ("ecosystem", "Ecosystem", ROOT_URL + "focus-ecosystem/"),
+    ("explainers", "Explainers", SITE_BASE + "focus-explainers/"),
+    ("tools", "Tools", SITE_BASE + "focus-tools/"),
+    ("gap-analyses", "Gap analyses", SITE_BASE + "focus-gap-analyses/"),
+    ("ecosystem", "Ecosystem", SITE_BASE + "focus-ecosystem/"),
 )
 SUITE_KEY = "gap-analyses"
 SPEC_URL = "https://focus.finops.org"
@@ -600,7 +601,7 @@ def llms_txt(b: Builder, expected: int) -> str:
         "## Optional",
         "",
         f"- [Source repository]({REPO_URL}): The Markdown sources, build script, and issue tracker.",
-        "- [FOCUS community sites](https://beau-finopsorg.github.io/llms.txt): Explainers, tools, and ecosystem tracking from the same project.",
+        "- [FOCUS community sites](https://bnelford.github.io/focus/llms.txt): Explainers, tools, and ecosystem tracking from the same project.",
         "",
     ]
     return "\n".join(lines)
@@ -642,7 +643,7 @@ def build(expected: int) -> int:
     b.write(".nojekyll", "")
     for f in DESIGN_FILES + AGENT_FILES:
         b.copy(f, f)
-    # The shared 404 page, copied here by beau-finopsorg.github.io/scripts/sync_chrome.py.
+    # The shared 404 page, copied here by focus/scripts/sync_chrome.py.
     b.copy("404.html", "404.html")
     b.load_bands()
 

@@ -1,7 +1,7 @@
 blank_issues_enabled: false
 contact_links:
   - name: Ask a question or share an idea (Discussions)
-    url: https://github.com/beau-finopsorg/focus-gap-analyses/discussions
+    url: https://github.com/bnelford/focus-gap-analyses/discussions
     about: Questions and ideas. A concrete fact fix should still be an issue or pull request.
   - name: Feedback on the specification itself
     url: https://focus.finops.org/feedback/

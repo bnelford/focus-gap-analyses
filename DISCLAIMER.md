@@ -4,7 +4,7 @@ This is the canonical disclaimer for this repo and every report in it.
 
 ## Unofficial
 
-These reports are a personal and community project by Beau Nelford, FOCUS Technical Community Architect, acting in a personal and community capacity. They are not official FOCUS, FinOps Foundation, or Linux Foundation publications. They do not state a project position and do not endorse any vendor.
+These reports are a personal and community project by Beau Nelford. They are not official FOCUS, FinOps Foundation, or Linux Foundation publications. They do not state a project position and do not endorse any vendor.
 
 ## Public documentation only
 
@@ -28,7 +28,7 @@ The FinOps Open Cost and Usage Specification (FOCUS) is published at https://foc
 
 ## How to request a correction
 
-Vendors and others can correct a report. [Open a vendor correction issue](https://github.com/beau-finopsorg/focus-gap-analyses/issues/new?template=vendor-correction.yml) or send a pull request, and cite public evidence. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Vendors and others can correct a report. [Open a vendor correction issue](https://github.com/bnelford/focus-gap-analyses/issues/new?template=vendor-correction.yml) or send a pull request, and cite public evidence. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## No warranty
 

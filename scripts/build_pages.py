@@ -76,11 +76,12 @@ MD_LINK_RE = re.compile(r"(\]\()([^)\s]+)(\))")
 ROW_LINK_RE = re.compile(r'href="(?:\.\./)?analyses/([^"#?]+)\.md"')
 CELL_RE = re.compile(r'<td class="bf-cell--(\w+)[^"]*"[^>]*>(.*?)</td>', re.DOTALL)
 
-WORDMARK_SVG = (
-    '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#c5f24a"/>'
-    '<rect x="6" y="6" width="3" height="12" rx="1.5" fill="#0a0a0b"/>'
-    '<rect x="10.5" y="9" width="3" height="9" rx="1.5" fill="#0a0a0b"/>'
-    '<rect x="15" y="12" width="3" height="6" rx="1.5" fill="#0a0a0b"/></svg>'
+# Left slot of the global bar: Nelford Consulting, as in focus/scripts/sync_chrome.py.
+BRAND_URL = "https://nelfordconsulting.com"
+WORDMARK_IMG = (
+    '<img src="https://bnelford.github.io/focus/assets/nelford-consulting-logo.png" alt="" width="22" height="22"'
+    ' style="display:block;flex:none;width:22px;height:22px;padding:2px;box-sizing:border-box;'
+    'border-radius:5px;background:#fff;object-fit:contain">'
 )
 
 HEAD = """<meta name="theme-color" content="#0a0a0b">
@@ -318,9 +319,8 @@ class Builder:
         return (
             '<header class="bf-nav bf-nav--suite bf-nav--compact">\n'
             '  <nav class="bf-wrap bf-nav__in" aria-label="FOCUS community sites">\n'
-            f'    <a class="bf-wordmark" href="{ROOT_URL}">{WORDMARK_SVG}'
-            ' <span class="bf-wordmark__name">FOCUS<span class="bf-wordmark__more"> community</span></span>'
-            ' <span>unofficial</span></a>\n'
+            f'    <a class="bf-wordmark" href="{BRAND_URL}">{WORDMARK_IMG}'
+            ' <span class="bf-wordmark__name">Nelford Consulting</span></a>\n'
             '    <ul class="bf-nav__links">' + "".join(sections) + "</ul>\n"
             "  </nav>\n"
             "</header>\n"

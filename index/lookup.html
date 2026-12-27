@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Look up a provider</title>
+<meta name="description" content="Search and filter the FOCUS readiness ratings, compare up to three providers side by side, and see what changed and why.">
+<!--bf:head-->
+<script src="assets/lookup.js?v=1" defer></script>
+<style>
+  /* Lookup specifics on top of bf.css; colors come from bf tokens only. */
+  .lk [hidden] { display: none !important; }
+  html:not(.bf-js) .lk-js { display: none; }
+  .lk .bf-doc__title { margin-bottom: 0; }
+  main.lk { padding-top: clamp(28px, 6vw, 72px); }
+  .lk-form { display: grid; gap: 12px; margin: 20px 0 8px; grid-template-columns: 1fr 1fr; }
+  .lk-form .bf-field, .lk-dims .bf-field { display: flex; }
+  .lk-form .lk-q { grid-column: 1 / -1; }
+  .lk .bf-input, .lk .bf-select { width: 100%; min-height: 44px; font-size: 1rem; }
+  .lk-more { grid-column: 1 / -1; }
+  .lk summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: .875rem; }
+  .lk summary::before { content: "+"; width: 1em; text-align: center; color: var(--bf-fg-2); }
+  .lk details[open] > summary::before { content: "\2212"; }
+  .lk-dims { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); padding: 4px 0 8px; }
+  .lk-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; min-height: 44px; margin-bottom: 8px; }
+  .lk-bar p { margin: 0; color: var(--bf-fg-2); font-size: .875rem; }
+  .lk .bf-btn--sm { min-height: 44px; }
+  .lk-list { display: grid; gap: 12px; margin: 0; padding: 0 0 72px; list-style: none; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); align-items: start; }
+  .lk-card { padding: 16px; border-radius: var(--bf-r); background: var(--bf-card); box-shadow: inset 0 0 0 1px var(--bf-line); }
+  .lk-card.is-picked { box-shadow: inset 0 0 0 2px var(--bf-accent-fg); }
+  .lk-card h2 { margin: 0; font-size: 1.125rem; letter-spacing: -.02em; line-height: 1.3; }
+  .lk-card h2 a { color: var(--bf-fg); }
+  .lk-note { margin: 2px 0 10px; color: var(--bf-fg-2); font-size: .8125rem; }
+  .lk-scores { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 12px 0; }
+  .lk-scores div { display: flex; flex-direction: column; justify-content: space-between; gap: 2px; padding: 6px 2px; border-radius: 8px; text-align: center; }
+  .lk-scores dt { font-size: .6875rem; line-height: 1.2; }
+  .lk-scores dd { margin: 0; font-size: .8125rem; font-weight: 700; }
+  .lk-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .lk-foot p { margin: 0; color: var(--bf-fg-2); font-size: .8125rem; }
+  .lk-card details { margin-top: 8px; border-top: 1px solid var(--bf-line); }
+  .lk-hist { margin: 0; padding: 0 0 4px; list-style: none; font-size: .8125rem; color: var(--bf-fg-2); }
+  .lk-hist li + li { margin-top: 10px; }
+  .lk-hist b { color: var(--bf-fg); }
+  .lk-hist span { display: block; }
+  .lk-compare { margin: 16px 0 24px; scroll-margin-top: 68px; }
+  .lk-compare h2 { margin: 0; font-size: 1.375rem; letter-spacing: -.02em; }
+  .lk-compare table { width: 100%; }
+  .lk-compare th, .lk-compare td { text-align: center; }
+  .lk-compare :is(th, td):first-child { text-align: left; }
+  .lk-compare thead th { white-space: normal; vertical-align: top; color: var(--bf-fg); min-width: 84px; }
+  .lk-compare thead small { display: block; font-weight: 400; color: var(--bf-fg-2); }
+  .lk-compare tbody td { font-size: .8125rem; font-weight: 600; }
+  .lk-remove { display: block; margin: 0 auto; min-height: 44px; padding: 0 6px; border: 0; background: none; color: var(--bf-accent-fg); font: 600 .8125rem/1 var(--bf-sans); cursor: pointer; }
+  /* Left side only: the Human | Machine toggle sits at the bottom right. */
+  .lk-jump { position: fixed; left: 16px; bottom: 16px; z-index: var(--bf-z-sticky); box-shadow: 0 6px 20px rgba(0, 0, 0, .25); }
+  @media (min-width: 760px) { .lk-form { grid-template-columns: 2fr 1fr 1fr; } .lk-form .lk-q { grid-column: auto; } }
+  @media (max-width: 359px) { .lk-jump { left: 8px; padding: 0 12px; font-size: .875rem; } .lk-scores { grid-template-columns: repeat(3, 1fr); } }
+  @media print { .lk-form, .lk-jump, .lk-pick { display: none; } }
+</style>
+</head>
+<body>
+<!--bf:notice-->
+<!--bf:nav:lookup-->
+
+<div class="bf-light">
+  <main id="main" class="bf-section--tight lk"><div class="bf-wrap">
+    <header class="bf-doc__head">
+      <span class="bf-eyebrow">Readiness ratings</span>
+      <h1 class="bf-doc__title">Look up a provider</h1>
+      <noscript><p>Search, filters, and comparison need JavaScript. Every provider is listed below, best rated first.</p></noscript>
+    </header>
+    <form class="lk-form lk-js" id="lk-form" role="search">
+      <label class="bf-field lk-q"><span>Provider</span><input class="bf-input" type="search" name="q" placeholder="Snowflake, GPU cloud, observability" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label>
+      <label class="bf-field"><span>Overall</span><select class="bf-select" name="status"><option value="">Any</option><!--lookup:statuses--></select></label>
+      <label class="bf-field"><span>Sort by</span><select class="bf-select" name="sort"><option value="">Best rated first</option><option value="name">Name</option><option value="run">Latest analysis</option></select></label>
+      <details class="lk-more"><summary>Filter by dimension</summary><div class="lk-dims"><!--lookup:dimensions--></div></details>
+    </form>
+    <section class="lk-compare" id="compare" aria-labelledby="compare-h" tabindex="-1" hidden>
+      <div class="lk-bar"><h2 id="compare-h">Compare</h2><button class="bf-btn bf-btn--ghost bf-btn--sm" type="button" id="lk-clear">Clear</button></div>
+      <div class="bf-table-wrap" tabindex="0" role="region" aria-labelledby="compare-h"><table class="bf-table bf-table--compact bf-table--sticky-col" id="lk-table"></table></div>
+      <p class="bf-caption" id="lk-hint"></p>
+    </section>
+    <div class="lk-bar lk-js"><p id="lk-count" role="status"></p><button class="bf-btn bf-btn--ghost bf-btn--sm" type="button" id="lk-reset" hidden>Reset filters</button></div>
+    <ul class="lk-list" id="lk-list">
+<!--lookup:cards-->
+    </ul>
+    <button class="bf-btn lk-jump" type="button" id="lk-jump" hidden></button>
+    <p class="bf-caption">Ratings are readings of public documentation on each analysis date. Certified Conformant and Supported are FinOps Foundation statuses, not ratings from this project. A rating can change because the report was run again, not because the provider changed. Data: <a href="https://bnelford.github.io/focus-gap-analyses/data/ratings.json">ratings</a> and <a href="https://bnelford.github.io/focus-gap-analyses/data/rating-history.json">change history</a>.</p>
+  </div></main>
+</div>
+
+<!--bf:footer-->
+</body>
+</html>

@@ -7,6 +7,7 @@ There are 99 reports. Each has an "Analysis run" date and a readiness band from 
 ## Indexes
 
 - [Readiness scorecard](https://bnelford.github.io/focus-gap-analyses/): Red-amber-green scorecard across all providers, rated on five readiness dimensions.
+- [Look up a provider](https://bnelford.github.io/focus-gap-analyses/lookup.html): Every rating with its history. Search, filter, and compare up to three.
 - [By company](https://bnelford.github.io/focus-gap-analyses/by-company.html): Every report, listed alphabetically.
 - [Disclaimer](https://bnelford.github.io/focus-gap-analyses/DISCLAIMER.md): What these reports are and are not.
 

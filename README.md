@@ -13,7 +13,7 @@ There are 99 reports. Each one has an "Analysis run" date and is based on public
 
 ## Website
 
-The reports are published at https://bnelford.github.io/focus-gap-analyses/. The landing page is the readiness scorecard. The by-company index and an HTML page for each of the 99 reports are on the same site. The unofficial disclaimer is on every page.
+The reports are published at https://bnelford.github.io/focus-gap-analyses/. The landing page is the readiness scorecard. The [look up page](https://bnelford.github.io/focus-gap-analyses/lookup.html) searches and filters the ratings, compares up to three providers, and shows each one's rating history. The by-company index and an HTML page for each of the 99 reports are on the same site. The unofficial disclaimer is on every page.
 
 Every page has a Human | Machine toggle (`assets/agent-toggle.js`) that shows its Markdown. Each report's Markdown twin sits beside its HTML page, and `llms.txt` lists them all for agents.
 

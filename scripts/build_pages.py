@@ -33,6 +33,7 @@ import posixpath
 import re
 import shutil
 import sys
+from datetime import date
 from pathlib import Path
 from string import Template
 from urllib.parse import quote, unquote
@@ -55,14 +56,18 @@ DOCS = ROOT / "docs"
 
 DASHBOARD_SRC = "index/FOCUS-Readiness-Dashboard.html"
 BY_COMPANY_SRC = "index/gap-analyses-by-company.html"
+LOOKUP_SRC = "index/lookup.html"
 DISCLAIMER_SRC = "DISCLAIMER.md"
 DESIGN_FILES = ("design/bf.css", "design/bf.js")
 AGENT_FILES = ("assets/agent-toggle.js",)
+# Loaded by lookup.html. Script tags are not link-rewritten, so its src is docs-relative.
+LOOKUP_FILES = ("assets/lookup.js",)
 
 # Repo-relative source path -> docs-relative output path.
 STATIC_MAP = {
     DASHBOARD_SRC: "index.html",
     BY_COMPANY_SRC: "by-company.html",
+    LOOKUP_SRC: "lookup.html",
     DISCLAIMER_SRC: "DISCLAIMER.html",
 }
 
@@ -163,6 +168,7 @@ def report_description(md_text: str, name: str) -> str:
 
 NAV_ITEMS = (
     ("index.html", "Scorecard", "scorecard"),
+    ("lookup.html", "Look up", "lookup"),
     ("by-company.html", "By company", "by-company"),
     ("DISCLAIMER.html", "Disclaimer", "disclaimer"),
 )
@@ -389,20 +395,25 @@ class Builder:
 
     # ---- pages -----------------------------------------------------------
 
-    def build_index_page(self, src_rel: str, out_rel: str) -> None:
+    def build_index_page(self, src_rel: str, out_rel: str, fill: dict[str, str] | None = None) -> None:
         text = read(src_rel)
         text = self.rewrite_html(text, posixpath.dirname(src_rel), posixpath.dirname(out_rel), src_rel)
         text = self.fill_chrome(text, posixpath.dirname(out_rel), src_rel)
         text = self.index_titles(text, out_rel, src_rel)
         if src_rel == BY_COMPANY_SRC:
             text = self.add_card_bands(text)
+        for name, value in (fill or {}).items():
+            mark = f"<!--lookup:{name}-->"
+            if text.count(mark) != 1:
+                raise BuildError(f"{src_rel}: needs exactly one {mark}")
+            text = text.replace(mark, value)
         self.write(out_rel, text)
 
     def index_titles(self, text: str, out_rel: str, label: str) -> str:
         """Shared title format, then social tags after the description."""
         home = out_rel == "index.html"
-        title = SECTION_TITLE if home else "By company | " + SECTION_TITLE
-        og_title = SECTION_TITLE if home else "By company"
+        og_title = SECTION_TITLE if home else {"by-company.html": "By company", "lookup.html": "Look up a provider"}[out_rel]
+        title = SECTION_TITLE if home else f"{og_title} | {SECTION_TITLE}"
         text, n = re.subn(r"<title>.*?</title>", f"<title>{html.escape(title)}</title>", text, count=1, flags=re.S)
         d = re.search(r'<meta name="description" content="([^"]*)">\n?', text)
         if not n or not d:
@@ -574,6 +585,85 @@ class Builder:
         return problems
 
 
+DIMENSION_LABELS = {"cost": "Cost", "granularity": "Granularity", "allocation": "Allocation",
+                    "coverage": "Coverage", "focus_shape": "FOCUS shape", "overall": "Overall"}
+SCORE_VARIANTS = {"Strong": "ok", "Partial": "warn", "Gap": "bad"}
+BAND_VARIANTS = {"Certified Conformant": "ok", "Supported": "info", "Aligned": "ok",
+                 "Partially aligned": "warn", "Not yet aligned (per public docs)": "bad"}
+BASIS_LABELS = {"new_reading": "Report run again", "foundation_status": "FinOps Foundation status updated",
+                "scorecard_edit": "Scorecard edited"}
+
+
+def long_date(iso: str) -> str:
+    d = date.fromisoformat(iso)
+    return f"{d:%B} {d.day}, {d.year}"
+
+
+def lookup_history(events: list[dict]) -> str:
+    """One provider's history, newest first. Its first event is always the one that added it."""
+    items = []
+    for e in reversed(events):
+        if e["event"] == "added":
+            text = "Added to the scorecard"
+        elif e["event"] == "reviewed":
+            text = f"{BASIS_LABELS[e['basis']]}, no rating changed"
+        else:
+            text = BASIS_LABELS[e["basis"]]
+        lines = "".join(
+            f"<span>{DIMENSION_LABELS[f]}: {html.escape(c['from'])} to {html.escape(c['to'])}</span>"
+            for f, c in e.get("changes", {}).items())
+        items.append(f"<li><b>{long_date(e['date'])}</b><span>{text}</span>{lines}</li>")
+    n = len(events) - 1
+    label = "No changes since it was added" if n == 0 else f"History: {n} update{'s' if n > 1 else ''}"
+    return f'<details><summary>{label}</summary><ul class="lk-hist">{"".join(items)}</ul></details>'
+
+
+def lookup_parts(rows: list[dict], events: list[dict]) -> dict[str, str]:
+    """The provider cards and filter options for the lookup page."""
+    def a(v: str) -> str:
+        return html.escape(v, quote=True)
+
+    names = [r["provider"] for r in rows]
+    cards, statuses = [], []
+    for r in rows:
+        overall = r["ratings"]["overall"]
+        official = ratings.STATUS_RE.fullmatch(overall)
+        status = official.group(1) if official else overall
+        if status not in statuses:
+            statuses.append(status)
+        variant = BAND_VARIANTS[status]
+        # The report's own title carries the full name, such as Amazon Web Services for AWS.
+        h1 = re.search(r"^# (.+)$", read(f"analyses/{r['stem']}.md"), re.M)
+        search = " ".join([r["provider"], r["note"], r["id"], re.split(r"\bFOCUS\b", h1.group(1))[0] if h1 else ""])
+        search = re.sub(r"\s(and|as a|&)\s*$", "", search)
+        data = {"id": r["id"], "name": r["provider"], "search": search, "status": status, "overall": overall,
+                "variant": variant, "run": r["analysis_run"],
+                # Only providers with two rows need the note to tell them apart.
+                "surface": r["note"] if names.count(r["provider"]) > 1 else "",
+                **{d.replace("_", "-"): r["ratings"][d] for d in ratings.DIMENSIONS}}
+        attrs = "".join(f' data-{k}="{a(v)}"' for k, v in data.items() if v)
+        scores = "".join(
+            f'<div class="bf-cell--{SCORE_VARIANTS[r["ratings"][d]]}"><dt>{DIMENSION_LABELS[d]}</dt><dd>{r["ratings"][d]}</dd></div>'
+            for d in ratings.DIMENSIONS)
+        cards.append(
+            f'<li class="lk-card"{attrs}>'
+            f'<h2 id="n-{a(r["id"])}"><a href="analyses/{quote(r["stem"])}.html">{html.escape(r["provider"])}</a></h2>'
+            f'<p class="lk-note">{html.escape(r["note"])}</p>'
+            f'<span class="bf-status bf-status--{variant} bf-status--dot">{html.escape(overall)}</span>'
+            f'<dl class="lk-scores">{scores}</dl>'
+            f'<div class="lk-foot"><p>Analysis run <time datetime="{r["analysis_run"]}">{long_date(r["analysis_run"])}</time></p>'
+            f'<button class="bf-btn bf-btn--ghost bf-btn--sm lk-pick lk-js" type="button" aria-pressed="false"'
+            f' aria-describedby="n-{a(r["id"])}">Compare</button></div>'
+            + lookup_history([e for e in events if e["id"] == r["id"]]) + "</li>")
+    dims = "".join(
+        f'<label class="bf-field"><span>{DIMENSION_LABELS[d]}</span><select class="bf-select" name="{d}"'
+        f' data-dim="{d.replace("_", "-")}" data-label="{DIMENSION_LABELS[d]}"><option value="">Any</option>'
+        + "".join(f"<option>{s}</option>" for s in ratings.SCORES) + "</select></label>"
+        for d in ratings.DIMENSIONS)
+    return {"cards": "\n".join(cards), "dimensions": dims,
+            "statuses": "".join(f"<option>{html.escape(s)}</option>" for s in statuses)}
+
+
 def llms_txt(b: Builder, expected: int) -> str:
     lines = [
         "# FOCUS gap analyses (unofficial)",
@@ -590,6 +680,7 @@ def llms_txt(b: Builder, expected: int) -> str:
         "## Indexes",
         "",
         f"- [Readiness scorecard]({SITE_URL}): Red-amber-green scorecard across all providers, rated on five readiness dimensions.",
+        f"- [Look up a provider]({SITE_URL}lookup.html): Every rating with its history. Search, filter, and compare up to three.",
         f"- [By company]({SITE_URL}by-company.html): Every report, listed alphabetically.",
         f"- [Disclaimer]({SITE_URL}DISCLAIMER.md): What these reports are and are not.",
         "",
@@ -660,7 +751,7 @@ def build(expected: int) -> int:
     reset_docs()
     b = Builder()
     b.write(".nojekyll", "")
-    for f in DESIGN_FILES + AGENT_FILES:
+    for f in DESIGN_FILES + AGENT_FILES + LOOKUP_FILES:
         b.copy(f, f)
     # The shared 404 page, copied here by focus/scripts/sync_chrome.py.
     b.copy("404.html", "404.html")
@@ -668,6 +759,7 @@ def build(expected: int) -> int:
 
     b.build_index_page(DASHBOARD_SRC, "index.html")
     b.build_index_page(BY_COMPANY_SRC, "by-company.html")
+    b.build_index_page(LOOKUP_SRC, "lookup.html", lookup_parts(rows, events))
 
     b.build_md_page(DISCLAIMER_SRC, "DISCLAIMER.html", "disclaimer", "About", " | " + SECTION_TITLE,
                     [("index.html", "Gap analyses")], BLOB_URL + DISCLAIMER_SRC)

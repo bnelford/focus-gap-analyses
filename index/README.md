@@ -4,6 +4,7 @@ This folder holds the full red-amber-green (RAG) readiness view that goes with t
 
 - [FOCUS-Readiness-Dashboard.html](FOCUS-Readiness-Dashboard.html) — five-dimension scorecard for all 99 reports, plus official Foundation status where it exists. Linode and Kong each appear at two billing surfaces (101 rows).
 - [gap-analyses-by-company.html](gap-analyses-by-company.html) — an index of every written analysis.
+- [lookup.html](lookup.html) — the look up page. The build fills in its provider cards from the dashboard and the rating history, so open the published page, not this file.
 
 These pages are unofficial community work. They are not an official FOCUS, FinOps Foundation, or Linux Foundation publication. See [../DISCLAIMER.md](../DISCLAIMER.md).
 

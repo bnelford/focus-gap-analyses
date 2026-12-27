@@ -45,7 +45,7 @@ Pages use the [bf design system](https://github.com/bnelford/bf-design-system) (
 
 ## Who writes it
 
-Beau Nelford. This is a personal and community project under the Beau-finopsorg handle. See [DISCLAIMER.md](DISCLAIMER.md).
+Beau Nelford. This is a personal and community project under the bnelford handle. See [DISCLAIMER.md](DISCLAIMER.md).
 
 ## Rating scale
 

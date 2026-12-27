@@ -28,6 +28,7 @@ from urllib.parse import quote, unquote
 ROOT = Path(__file__).resolve().parent.parent
 DASHBOARD = "index/FOCUS-Readiness-Dashboard.html"
 HISTORY = "data/rating-history.json"
+PROVIDERS = "data/providers.json"
 
 SITE_URL = "https://bnelford.github.io/focus-gap-analyses/"
 REPO_URL = "https://github.com/bnelford/focus-gap-analyses"
@@ -101,6 +102,21 @@ def load_current() -> list[dict]:
     if not rows:
         raise RatingsError(f"{DASHBOARD}: no scorecard rows found")
     return rows
+
+
+def load_providers(rows: list[dict]) -> dict[str, dict]:
+    """Market category and FOCUS documentation link for each scorecard row, by id."""
+    try:
+        info = json.loads((ROOT / PROVIDERS).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise RatingsError(f"{PROVIDERS}: {exc}") from exc
+    ids = {r["id"] for r in rows}
+    missing = sorted(i for i in ids if not info.get(i, {}).get("category"))
+    if missing:
+        raise RatingsError(f"{PROVIDERS}: no category for {', '.join(missing)}")
+    if set(info) - ids:
+        raise RatingsError(f"{PROVIDERS}: not on the scorecard: {', '.join(sorted(set(info) - ids))}")
+    return info
 
 
 def load_events() -> list[dict]:
@@ -179,7 +195,7 @@ def unrecorded(rows: list[dict], events: list[dict]) -> list[str]:
     return [f"{e['id']} ({e['event']})" for e in diff(replay(events), rows, "")]
 
 
-def published_ratings(rows: list[dict]) -> str:
+def published_ratings(rows: list[dict], providers: dict[str, dict]) -> str:
     out = []
     for r in rows:
         overall = r["ratings"]["overall"]
@@ -189,6 +205,7 @@ def published_ratings(rows: list[dict]) -> str:
             "id": r["id"],
             "provider": r["provider"],
             "note": r["note"],
+            "category": providers[r["id"]]["category"],
             "analysis_run": r["analysis_run"],
             "dimensions": {d: r["ratings"][d] for d in DIMENSIONS},
             "overall": overall,
@@ -199,6 +216,7 @@ def published_ratings(rows: list[dict]) -> str:
             "community_band": None if status else overall,
             "report_url": f"{SITE_URL}{path}.html",
             "markdown_url": f"{SITE_URL}{path}.md",
+            "focus_docs_url": providers[r["id"]].get("focus_docs_url"),
         })
     return json.dumps({"schema_version": 1, "notice": NOTICE, "license": "CC-BY-4.0", "source": REPO_URL,
                        "count": len(out), "ratings": out}, indent=2, ensure_ascii=False) + "\n"

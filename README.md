@@ -35,9 +35,11 @@ Pages use the [bf design system](https://github.com/bnelford/bf-design-system) (
 
 ## Ratings as data
 
-- [ratings.json](https://bnelford.github.io/focus-gap-analyses/data/ratings.json): every scorecard row, with its five dimension scores, overall label, run date, and report links.
+- [ratings.json](https://bnelford.github.io/focus-gap-analyses/data/ratings.json): every scorecard row, with its five dimension scores, overall label, run date, report links, market category, and the provider's own FOCUS documentation where the FOCUS ecosystem registry lists it.
 - [rating-history.json](https://bnelford.github.io/focus-gap-analyses/data/rating-history.json): dated changes since the first full scorecard on November 20, 2026.
 - [feed.xml](https://bnelford.github.io/focus-gap-analyses/feed.xml): an RSS feed of those changes, newest first, each with its reason. It leaves out report runs that changed no rating.
+
+Categories and documentation links live in [data/providers.json](data/providers.json). Most categories follow the [readiness landscape](https://bnelford.github.io/focus-ecosystem/FOCUS-Readiness-Landscape.html), and placement is editorial. A new provider needs a category there, or the build fails.
 
 The scorecard stays the source of truth for ratings. After changing a rating or an "Analysis run" date, record it before building:
 

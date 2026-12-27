@@ -19,6 +19,9 @@ Every page loads assets/agent-toggle.js, the "Human | Machine" view toggle.
 Each report and the disclaimer also get a Markdown twin next to their HTML
 page (analyses/X.md beside analyses/X.html), and llms.txt lists every report.
 
+The ratings and their change history are published as JSON under docs/data/ (see
+ratings.py). The build fails if a rating change is missing from the history.
+
 Requires Python 3.9+ and the `markdown` package.
 """
 from __future__ import annotations
@@ -33,6 +36,8 @@ import sys
 from pathlib import Path
 from string import Template
 from urllib.parse import quote, unquote
+
+import ratings
 
 try:
     import markdown
@@ -588,6 +593,11 @@ def llms_txt(b: Builder, expected: int) -> str:
         f"- [By company]({SITE_URL}by-company.html): Every report, listed alphabetically.",
         f"- [Disclaimer]({SITE_URL}DISCLAIMER.md): What these reports are and are not.",
         "",
+        "## Data",
+        "",
+        f"- [Ratings]({SITE_URL}data/ratings.json): Every scorecard row as JSON, with its run date and report links.",
+        f"- [Rating history]({SITE_URL}data/rating-history.json): Dated changes since November 20, 2026, oldest first.",
+        "",
         "## Reports",
         "",
     ]
@@ -638,6 +648,15 @@ def build(expected: int) -> int:
         raise BuildError(f"{ROOT} does not look like the repo root (no analyses/ directory)")
     sources = sorted((ROOT / "analyses").glob("*.md"), key=lambda p: p.name.lower())
 
+    try:
+        rows, events = ratings.load_current(), ratings.load_events()
+        pending = ratings.unrecorded(rows, events)
+    except ratings.RatingsError as exc:
+        raise BuildError(str(exc)) from exc
+    if pending:
+        raise BuildError("rating changes not in the history: " + ", ".join(pending)
+                         + ". Run python3 scripts/ratings.py record, then build again")
+
     reset_docs()
     b = Builder()
     b.write(".nojekyll", "")
@@ -665,6 +684,8 @@ def build(expected: int) -> int:
         if src.stem not in b.bands:
             b.warnings.append(f"analyses/{src.name}: no band on the dashboard scorecard")
 
+    b.write("data/ratings.json", ratings.published_ratings(rows))
+    b.write("data/rating-history.json", ratings.published_history(events))
     b.write("llms.txt", llms_txt(b, len(sources)))
 
     for asset in sorted(b.assets - b.written):

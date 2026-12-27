@@ -1,0 +1,1928 @@
+{
+  "schema_version": 1,
+  "notice": "Unofficial community readings of public documentation on each analysis_run date. Not a certification result, and not an official FOCUS, FinOps Foundation, or Linux Foundation publication.",
+  "license": "CC-BY-4.0",
+  "source": "https://github.com/bnelford/focus-gap-analyses",
+  "count": 101,
+  "ratings": [
+    {
+      "id": "aws",
+      "provider": "AWS",
+      "note": "hyperscaler",
+      "analysis_run": "2026-07-01",
+      "dimensions": {
+        "cost": "Strong",
+        "granularity": "Strong",
+        "allocation": "Strong",
+        "coverage": "Strong",
+        "focus_shape": "Strong"
+      },
+      "overall": "Certified Conformant v1.2",
+      "foundation_status": "Certified Conformant",
+      "foundation_focus_version": "1.2",
+      "community_band": null,
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/AWS-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/AWS-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "nebius",
+      "provider": "Nebius",
+      "note": "neocloud giant",
+      "analysis_run": "2026-06-30",
+      "dimensions": {
+        "cost": "Strong",
+        "granularity": "Strong",
+        "allocation": "Strong",
+        "coverage": "Strong",
+        "focus_shape": "Strong"
+      },
+      "overall": "Certified Conformant v1.2",
+      "foundation_status": "Certified Conformant",
+      "foundation_focus_version": "1.2",
+      "community_band": null,
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Nebius-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Nebius-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "pinecone",
+      "provider": "Pinecone",
+      "note": "vector database",
+      "analysis_run": "2026-12-14",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Strong",
+        "allocation": "Strong",
+        "coverage": "Partial",
+        "focus_shape": "Strong"
+      },
+      "overall": "Supported v1.4",
+      "foundation_status": "Supported",
+      "foundation_focus_version": "1.4",
+      "community_band": null,
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Pinecone-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Pinecone-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "databricks",
+      "provider": "Databricks",
+      "note": "data platform",
+      "analysis_run": "2026-07-01",
+      "dimensions": {
+        "cost": "Strong",
+        "granularity": "Strong",
+        "allocation": "Strong",
+        "coverage": "Strong",
+        "focus_shape": "Strong"
+      },
+      "overall": "Supported v1.3",
+      "foundation_status": "Supported",
+      "foundation_focus_version": "1.3",
+      "community_band": null,
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Databricks-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Databricks-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "mongodb",
+      "provider": "MongoDB",
+      "note": "database platform, FOCUS v1.3 GA",
+      "analysis_run": "2026-12-14",
+      "dimensions": {
+        "cost": "Strong",
+        "granularity": "Strong",
+        "allocation": "Strong",
+        "coverage": "Partial",
+        "focus_shape": "Strong"
+      },
+      "overall": "Supported v1.3",
+      "foundation_status": "Supported",
+      "foundation_focus_version": "1.3",
+      "community_band": null,
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/MongoDB-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/MongoDB-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "oraclecloud",
+      "provider": "Oracle Cloud",
+      "note": "hyperscaler",
+      "analysis_run": "2026-07-01",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Strong",
+        "allocation": "Strong",
+        "coverage": "Partial",
+        "focus_shape": "Partial"
+      },
+      "overall": "Supported v1.3",
+      "foundation_status": "Supported",
+      "foundation_focus_version": "1.3",
+      "community_band": null,
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/OracleCloud-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/OracleCloud-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "ovhcloud",
+      "provider": "OVHcloud",
+      "note": "cloud, v1.3 export, columns undocumented",
+      "analysis_run": "2026-12-14",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Partial",
+        "allocation": "Partial",
+        "coverage": "Partial",
+        "focus_shape": "Strong"
+      },
+      "overall": "Supported v1.3",
+      "foundation_status": "Supported",
+      "foundation_focus_version": "1.3",
+      "community_band": null,
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/OVHcloud-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/OVHcloud-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "snowflake",
+      "provider": "Snowflake",
+      "note": "data platform, native FOCUS v1.3 view",
+      "analysis_run": "2026-12-14",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Strong",
+        "allocation": "Partial",
+        "coverage": "Partial",
+        "focus_shape": "Strong"
+      },
+      "overall": "Supported v1.3",
+      "foundation_status": "Supported",
+      "foundation_focus_version": "1.3",
+      "community_band": null,
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Snowflake-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Snowflake-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "vercel",
+      "provider": "Vercel",
+      "note": "developer platform",
+      "analysis_run": "2026-06-25",
+      "dimensions": {
+        "cost": "Strong",
+        "granularity": "Strong",
+        "allocation": "Strong",
+        "coverage": "Strong",
+        "focus_shape": "Strong"
+      },
+      "overall": "Supported v1.3",
+      "foundation_status": "Supported",
+      "foundation_focus_version": "1.3",
+      "community_band": null,
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Vercel-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Vercel-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "googlecloud",
+      "provider": "Google Cloud",
+      "note": "hyperscaler",
+      "analysis_run": "2026-07-01",
+      "dimensions": {
+        "cost": "Strong",
+        "granularity": "Strong",
+        "allocation": "Strong",
+        "coverage": "Partial",
+        "focus_shape": "Partial"
+      },
+      "overall": "Supported v1.2",
+      "foundation_status": "Supported",
+      "foundation_focus_version": "1.2",
+      "community_band": null,
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/GoogleCloud-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/GoogleCloud-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "grafana",
+      "provider": "Grafana Cloud",
+      "note": "observability",
+      "analysis_run": "2026-07-01",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Strong",
+        "allocation": "Strong",
+        "coverage": "Partial",
+        "focus_shape": "Partial"
+      },
+      "overall": "Supported v1.2",
+      "foundation_status": "Supported",
+      "foundation_focus_version": "1.2",
+      "community_band": null,
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Grafana-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Grafana-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "ibmcloud",
+      "provider": "IBM Cloud",
+      "note": "cloud, native FOCUS v1.2 export",
+      "analysis_run": "2026-12-14",
+      "dimensions": {
+        "cost": "Strong",
+        "granularity": "Gap",
+        "allocation": "Partial",
+        "coverage": "Strong",
+        "focus_shape": "Strong"
+      },
+      "overall": "Supported v1.2",
+      "foundation_status": "Supported",
+      "foundation_focus_version": "1.2",
+      "community_band": null,
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/IBMCloud-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/IBMCloud-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "microsoftazure",
+      "provider": "Microsoft Azure",
+      "note": "hyperscaler",
+      "analysis_run": "2026-07-01",
+      "dimensions": {
+        "cost": "Strong",
+        "granularity": "Strong",
+        "allocation": "Strong",
+        "coverage": "Strong",
+        "focus_shape": "Strong"
+      },
+      "overall": "Supported v1.2",
+      "foundation_status": "Supported",
+      "foundation_focus_version": "1.2",
+      "community_band": null,
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/MicrosoftAzure-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/MicrosoftAzure-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "redis",
+      "provider": "Redis",
+      "note": "data platform",
+      "analysis_run": "2026-07-01",
+      "dimensions": {
+        "cost": "Strong",
+        "granularity": "Partial",
+        "allocation": "Partial",
+        "coverage": "Strong",
+        "focus_shape": "Strong"
+      },
+      "overall": "Supported v1.2",
+      "foundation_status": "Supported",
+      "foundation_focus_version": "1.2",
+      "community_band": null,
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Redis-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Redis-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "stackit",
+      "provider": "StackIt",
+      "note": "v1.2 GA; contracted cost is list cost",
+      "analysis_run": "2026-12-14",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Strong",
+        "allocation": "Strong",
+        "coverage": "Partial",
+        "focus_shape": "Strong"
+      },
+      "overall": "Supported v1.2",
+      "foundation_status": "Supported",
+      "foundation_focus_version": "1.2",
+      "community_band": null,
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/StackIt-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/StackIt-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "alibabacloud",
+      "provider": "Alibaba Cloud",
+      "note": "hyperscaler",
+      "analysis_run": "2026-07-01",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Strong",
+        "allocation": "Strong",
+        "coverage": "Partial",
+        "focus_shape": "Strong"
+      },
+      "overall": "Supported v1.0",
+      "foundation_status": "Supported",
+      "foundation_focus_version": "1.0",
+      "community_band": null,
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/AlibabaCloud-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/AlibabaCloud-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "cloudflare",
+      "provider": "Cloudflare",
+      "note": "edge platform, v1.0 export (API alpha)",
+      "analysis_run": "2026-12-14",
+      "dimensions": {
+        "cost": "Strong",
+        "granularity": "Strong",
+        "allocation": "Gap",
+        "coverage": "Partial",
+        "focus_shape": "Strong"
+      },
+      "overall": "Supported v1.0",
+      "foundation_status": "Supported",
+      "foundation_focus_version": "1.0",
+      "community_band": null,
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Cloudflare-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Cloudflare-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "coreweave",
+      "provider": "CoreWeave",
+      "note": "v1.0 preview: usage only, no costs",
+      "analysis_run": "2026-12-14",
+      "dimensions": {
+        "cost": "Gap",
+        "granularity": "Strong",
+        "allocation": "Gap",
+        "coverage": "Partial",
+        "focus_shape": "Partial"
+      },
+      "overall": "Supported v1.0",
+      "foundation_status": "Supported",
+      "foundation_focus_version": "1.0",
+      "community_band": null,
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/CoreWeave-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/CoreWeave-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "huaweicloud",
+      "provider": "Huawei Cloud",
+      "note": "hyperscaler",
+      "analysis_run": "2026-07-01",
+      "dimensions": {
+        "cost": "Strong",
+        "granularity": "Strong",
+        "allocation": "Strong",
+        "coverage": "Partial",
+        "focus_shape": "Partial"
+      },
+      "overall": "Supported v1.0",
+      "foundation_status": "Supported",
+      "foundation_focus_version": "1.0",
+      "community_band": null,
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/HuaweiCloud-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/HuaweiCloud-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "magalu",
+      "provider": "Magalu",
+      "note": "cloud, Brazil, native FOCUS v1.0 API",
+      "analysis_run": "2026-12-14",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Strong",
+        "allocation": "Gap",
+        "coverage": "Partial",
+        "focus_shape": "Partial"
+      },
+      "overall": "Supported v1.0",
+      "foundation_status": "Supported",
+      "foundation_focus_version": "1.0",
+      "community_band": null,
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/magalu-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/magalu-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "tencentcloud",
+      "provider": "Tencent Cloud",
+      "note": "hyperscaler",
+      "analysis_run": "2026-07-01",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Strong",
+        "allocation": "Strong",
+        "coverage": "Partial",
+        "focus_shape": "Strong"
+      },
+      "overall": "Supported v1.0",
+      "foundation_status": "Supported",
+      "foundation_focus_version": "1.0",
+      "community_band": null,
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/TencentCloud-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/TencentCloud-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "microsoftcopilot",
+      "provider": "Microsoft Copilot",
+      "note": "metered credits, via Azure FOCUS export",
+      "analysis_run": "2026-11-18",
+      "dimensions": {
+        "cost": "Strong",
+        "granularity": "Strong",
+        "allocation": "Partial",
+        "coverage": "Strong",
+        "focus_shape": "Strong"
+      },
+      "overall": "Partially aligned",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Partially aligned",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/MicrosoftCopilot-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/MicrosoftCopilot-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "github",
+      "provider": "GitHub",
+      "note": "developer platform",
+      "analysis_run": "2026-06-23",
+      "dimensions": {
+        "cost": "Strong",
+        "granularity": "Strong",
+        "allocation": "Strong",
+        "coverage": "Strong",
+        "focus_shape": "Partial"
+      },
+      "overall": "Partially aligned",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Partially aligned",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/GitHub-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/GitHub-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "linode-daily-usage-api",
+      "provider": "Linode",
+      "note": "Akamai daily usage API",
+      "analysis_run": "2026-09-24",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Strong",
+        "allocation": "Strong",
+        "coverage": "Partial",
+        "focus_shape": "Strong"
+      },
+      "overall": "Partially aligned",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Partially aligned",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Linode-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Linode-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "anthropic",
+      "provider": "Anthropic",
+      "note": "AI API",
+      "analysis_run": "2026-06-25",
+      "dimensions": {
+        "cost": "Strong",
+        "granularity": "Strong",
+        "allocation": "Partial",
+        "coverage": "Strong",
+        "focus_shape": "Partial"
+      },
+      "overall": "Partially aligned",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Partially aligned",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Anthropic-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Anthropic-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "confluent",
+      "provider": "Confluent",
+      "note": "data streaming",
+      "analysis_run": "2026-06-25",
+      "dimensions": {
+        "cost": "Strong",
+        "granularity": "Strong",
+        "allocation": "Partial",
+        "coverage": "Strong",
+        "focus_shape": "Partial"
+      },
+      "overall": "Partially aligned",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Partially aligned",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Confluent-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Confluent-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "crusoe",
+      "provider": "Crusoe",
+      "note": "GPU cloud",
+      "analysis_run": "2026-06-25",
+      "dimensions": {
+        "cost": "Strong",
+        "granularity": "Strong",
+        "allocation": "Strong",
+        "coverage": "Strong",
+        "focus_shape": "Partial"
+      },
+      "overall": "Partially aligned",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Partially aligned",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Crusoe-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Crusoe-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "datadog",
+      "provider": "Datadog",
+      "note": "observability",
+      "analysis_run": "2026-06-25",
+      "dimensions": {
+        "cost": "Strong",
+        "granularity": "Strong",
+        "allocation": "Partial",
+        "coverage": "Strong",
+        "focus_shape": "Partial"
+      },
+      "overall": "Partially aligned",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Partially aligned",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Datadog-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Datadog-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "dynatrace",
+      "provider": "Dynatrace",
+      "note": "observability",
+      "analysis_run": "2026-06-25",
+      "dimensions": {
+        "cost": "Strong",
+        "granularity": "Strong",
+        "allocation": "Partial",
+        "coverage": "Strong",
+        "focus_shape": "Partial"
+      },
+      "overall": "Partially aligned",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Partially aligned",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Dynatrace-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Dynatrace-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "exaion",
+      "provider": "Exaion",
+      "note": "cloud, GPU",
+      "analysis_run": "2026-06-25",
+      "dimensions": {
+        "cost": "Strong",
+        "granularity": "Strong",
+        "allocation": "Partial",
+        "coverage": "Strong",
+        "focus_shape": "Partial"
+      },
+      "overall": "Partially aligned",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Partially aligned",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Exaion-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Exaion-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "hpe",
+      "provider": "HPE",
+      "note": "hybrid cloud",
+      "analysis_run": "2026-06-25",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Gap",
+        "allocation": "Strong",
+        "coverage": "Strong",
+        "focus_shape": "Partial"
+      },
+      "overall": "Partially aligned",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Partially aligned",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/HPE-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/HPE-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "lambda",
+      "provider": "Lambda",
+      "note": "GPU cloud",
+      "analysis_run": "2026-06-25",
+      "dimensions": {
+        "cost": "Strong",
+        "granularity": "Strong",
+        "allocation": "Partial",
+        "coverage": "Strong",
+        "focus_shape": "Partial"
+      },
+      "overall": "Partially aligned",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Partially aligned",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Lambda-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Lambda-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "openai",
+      "provider": "OpenAI",
+      "note": "AI API",
+      "analysis_run": "2026-06-25",
+      "dimensions": {
+        "cost": "Strong",
+        "granularity": "Strong",
+        "allocation": "Partial",
+        "coverage": "Strong",
+        "focus_shape": "Partial"
+      },
+      "overall": "Partially aligned",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Partially aligned",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/OpenAI-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/OpenAI-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "runpod",
+      "provider": "RunPod",
+      "note": "GPU cloud",
+      "analysis_run": "2026-06-25",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Strong",
+        "allocation": "Partial",
+        "coverage": "Strong",
+        "focus_shape": "Partial"
+      },
+      "overall": "Partially aligned",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Partially aligned",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/RunPod-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/RunPod-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "scaleway",
+      "provider": "Scaleway",
+      "note": "cloud",
+      "analysis_run": "2026-06-25",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Strong",
+        "allocation": "Strong",
+        "coverage": "Strong",
+        "focus_shape": "Partial"
+      },
+      "overall": "Partially aligned",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Partially aligned",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Scaleway-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Scaleway-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "temporal",
+      "provider": "Temporal",
+      "note": "dev platform",
+      "analysis_run": "2026-06-25",
+      "dimensions": {
+        "cost": "Strong",
+        "granularity": "Strong",
+        "allocation": "Partial",
+        "coverage": "Strong",
+        "focus_shape": "Partial"
+      },
+      "overall": "Partially aligned",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Partially aligned",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Temporal-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Temporal-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "togetherai",
+      "provider": "Together AI",
+      "note": "AI API",
+      "analysis_run": "2026-06-25",
+      "dimensions": {
+        "cost": "Strong",
+        "granularity": "Strong",
+        "allocation": "Strong",
+        "coverage": "Strong",
+        "focus_shape": "Partial"
+      },
+      "overall": "Partially aligned",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Partially aligned",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/TogetherAI-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/TogetherAI-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "vultr",
+      "provider": "Vultr",
+      "note": "cloud",
+      "analysis_run": "2026-06-25",
+      "dimensions": {
+        "cost": "Strong",
+        "granularity": "Strong",
+        "allocation": "Partial",
+        "coverage": "Strong",
+        "focus_shape": "Partial"
+      },
+      "overall": "Partially aligned",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Partially aligned",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Vultr-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Vultr-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "navercloud",
+      "provider": "Naver Cloud",
+      "note": "sovereign cloud, Korea",
+      "analysis_run": "2026-07-01",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Strong",
+        "allocation": "Partial",
+        "coverage": "Strong",
+        "focus_shape": "Partial"
+      },
+      "overall": "Partially aligned",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Partially aligned",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/NaverCloud-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/NaverCloud-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "neo4j",
+      "provider": "Neo4j",
+      "note": "graph database (Aura)",
+      "analysis_run": "2026-09-18",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Strong",
+        "allocation": "Partial",
+        "coverage": "Partial",
+        "focus_shape": "Partial"
+      },
+      "overall": "Partially aligned",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Partially aligned",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Neo4j-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Neo4j-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "cockroachlabs",
+      "provider": "Cockroach Labs",
+      "note": "database",
+      "analysis_run": "2026-11-17",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Partial",
+        "allocation": "Strong",
+        "coverage": "Partial",
+        "focus_shape": "Partial"
+      },
+      "overall": "Partially aligned",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Partially aligned",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/CockroachLabs-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/CockroachLabs-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "elastic",
+      "provider": "Elastic",
+      "note": "observability",
+      "analysis_run": "2026-11-17",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Strong",
+        "allocation": "Partial",
+        "coverage": "Partial",
+        "focus_shape": "Partial"
+      },
+      "overall": "Partially aligned",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Partially aligned",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Elastic-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Elastic-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "kong-ai-cost-management",
+      "provider": "Kong",
+      "note": "AI Cost Management FOCUS export",
+      "analysis_run": "2026-11-17",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Strong",
+        "allocation": "Strong",
+        "coverage": "Partial",
+        "focus_shape": "Strong"
+      },
+      "overall": "Partially aligned",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Partially aligned",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Kong-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Kong-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "adobe",
+      "provider": "Adobe",
+      "note": "SaaS",
+      "analysis_run": "2026-06-25",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Gap",
+        "allocation": "Gap",
+        "coverage": "Partial",
+        "focus_shape": "Partial"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Adobe-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Adobe-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "atlassian",
+      "provider": "Atlassian",
+      "note": "SaaS, pipelines",
+      "analysis_run": "2026-06-25",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Partial",
+        "allocation": "Gap",
+        "coverage": "Partial",
+        "focus_shape": "Partial"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Atlassian-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Atlassian-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "gitlab",
+      "provider": "GitLab",
+      "note": "DevOps SaaS",
+      "analysis_run": "2026-06-25",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Partial",
+        "allocation": "Gap",
+        "coverage": "Partial",
+        "focus_shape": "Partial"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/GitLab-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/GitLab-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "jfrog",
+      "provider": "JFrog",
+      "note": "DevOps SaaS",
+      "analysis_run": "2026-06-25",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Gap",
+        "allocation": "Gap",
+        "coverage": "Partial",
+        "focus_shape": "Partial"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/JFrog-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/JFrog-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "microsoft365",
+      "provider": "Microsoft 365",
+      "note": "commerce billing, seats + Copilot license",
+      "analysis_run": "2026-06-30",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Gap",
+        "allocation": "Partial",
+        "coverage": "Partial",
+        "focus_shape": "Partial"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Microsoft365-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Microsoft365-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "newrelic",
+      "provider": "New Relic",
+      "note": "observability",
+      "analysis_run": "2026-06-25",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Gap",
+        "allocation": "Partial",
+        "coverage": "Partial",
+        "focus_shape": "Partial"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/NewRelic-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/NewRelic-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "nutanix",
+      "provider": "Nutanix",
+      "note": "software subscription",
+      "analysis_run": "2026-06-25",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Gap",
+        "allocation": "Gap",
+        "coverage": "Partial",
+        "focus_shape": "Partial"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Nutanix-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Nutanix-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "sap",
+      "provider": "SAP",
+      "note": "enterprise SaaS, BTP",
+      "analysis_run": "2026-06-25",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Gap",
+        "allocation": "Partial",
+        "coverage": "Partial",
+        "focus_shape": "Partial"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/SAP-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/SAP-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "salesforce",
+      "provider": "Salesforce",
+      "note": "SaaS",
+      "analysis_run": "2026-06-25",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Gap",
+        "allocation": "Partial",
+        "coverage": "Partial",
+        "focus_shape": "Partial"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Salesforce-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Salesforce-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "servicenow",
+      "provider": "ServiceNow",
+      "note": "SaaS",
+      "analysis_run": "2026-06-25",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Gap",
+        "allocation": "Gap",
+        "coverage": "Partial",
+        "focus_shape": "Partial"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/ServiceNow-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/ServiceNow-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "vantage",
+      "provider": "Vantage",
+      "note": "FinOps tool",
+      "analysis_run": "2026-06-25",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Gap",
+        "allocation": "Gap",
+        "coverage": "Partial",
+        "focus_shape": "Partial"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Vantage-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Vantage-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "vast",
+      "provider": "Vast",
+      "note": "GPU marketplace",
+      "analysis_run": "2026-06-25",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Partial",
+        "allocation": "Partial",
+        "coverage": "Partial",
+        "focus_shape": "Partial"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Vast-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Vast-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "vmware",
+      "provider": "VMware",
+      "note": "software, licenses",
+      "analysis_run": "2026-06-25",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Gap",
+        "allocation": "Gap",
+        "coverage": "Partial",
+        "focus_shape": "Partial"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/VMware-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/VMware-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "workday",
+      "provider": "Workday",
+      "note": "enterprise SaaS",
+      "analysis_run": "2026-06-25",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Gap",
+        "allocation": "Gap",
+        "coverage": "Partial",
+        "focus_shape": "Partial"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Workday-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Workday-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "digitalocean",
+      "provider": "DigitalOcean",
+      "note": "cloud",
+      "analysis_run": "2026-06-30",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Strong",
+        "allocation": "Partial",
+        "coverage": "Partial",
+        "focus_shape": "Gap"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/DigitalOcean-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/DigitalOcean-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "gcore",
+      "provider": "Gcore",
+      "note": "edge / GPU cloud",
+      "analysis_run": "2026-06-30",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Strong",
+        "allocation": "Strong",
+        "coverage": "Partial",
+        "focus_shape": "Partial"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Gcore-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Gcore-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "hyperstack",
+      "provider": "Hyperstack",
+      "note": "NexGen Cloud, GPU",
+      "analysis_run": "2026-06-30",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Partial",
+        "allocation": "Partial",
+        "coverage": "Gap",
+        "focus_shape": "Gap"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Hyperstack-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Hyperstack-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "shadeform",
+      "provider": "Shadeform",
+      "note": "GPU marketplace",
+      "analysis_run": "2026-06-30",
+      "dimensions": {
+        "cost": "Gap",
+        "granularity": "Strong",
+        "allocation": "Partial",
+        "coverage": "Partial",
+        "focus_shape": "Gap"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Shadeform-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Shadeform-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "primeintellect",
+      "provider": "Prime Intellect",
+      "note": "GPU marketplace",
+      "analysis_run": "2026-07-01",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Partial",
+        "allocation": "Partial",
+        "coverage": "Partial",
+        "focus_shape": "Gap"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/PrimeIntellect-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/PrimeIntellect-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "cudocompute",
+      "provider": "Cudo Compute",
+      "note": "GPU marketplace (closed Mar 2026)",
+      "analysis_run": "2026-07-01",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Partial",
+        "allocation": "Partial",
+        "coverage": "Partial",
+        "focus_shape": "Partial"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/CudoCompute-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/CudoCompute-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "akashnetwork",
+      "provider": "Akash Network",
+      "note": "decentralized GPU",
+      "analysis_run": "2026-07-01",
+      "dimensions": {
+        "cost": "Gap",
+        "granularity": "Strong",
+        "allocation": "Partial",
+        "coverage": "Gap",
+        "focus_shape": "Gap"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/AkashNetwork-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/AkashNetwork-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "aethir",
+      "provider": "Aethir",
+      "note": "decentralized GPU",
+      "analysis_run": "2026-07-01",
+      "dimensions": {
+        "cost": "Gap",
+        "granularity": "Strong",
+        "allocation": "Partial",
+        "coverage": "Gap",
+        "focus_shape": "Gap"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Aethir-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Aethir-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "core42",
+      "provider": "Core42",
+      "note": "sovereign AI cloud, UAE (G42)",
+      "analysis_run": "2026-07-01",
+      "dimensions": {
+        "cost": "Gap",
+        "granularity": "Strong",
+        "allocation": "Strong",
+        "coverage": "Gap",
+        "focus_shape": "Gap"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Core42-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Core42-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "dellapex",
+      "provider": "Dell APEX",
+      "note": "hybrid infrastructure",
+      "analysis_run": "2026-07-06",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Partial",
+        "allocation": "Partial",
+        "coverage": "Partial",
+        "focus_shape": "Gap"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/DellAPEX-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/DellAPEX-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "extendai",
+      "provider": "ExtendAI",
+      "note": "document AI",
+      "analysis_run": "2026-08-04",
+      "dimensions": {
+        "cost": "Gap",
+        "granularity": "Strong",
+        "allocation": "Partial",
+        "coverage": "Gap",
+        "focus_shape": "Gap"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/ExtendAI-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/ExtendAI-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "cloudhealth",
+      "provider": "CloudHealth",
+      "note": "FinOps tool",
+      "analysis_run": "2026-06-25",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Gap",
+        "allocation": "Gap",
+        "coverage": "Partial",
+        "focus_shape": "Partial"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/CloudHealth-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/CloudHealth-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "linode-v4-invoices",
+      "provider": "Linode",
+      "note": "self-service v4 invoices",
+      "analysis_run": "2026-09-24",
+      "dimensions": {
+        "cost": "Gap",
+        "granularity": "Gap",
+        "allocation": "Gap",
+        "coverage": "Gap",
+        "focus_shape": "Gap"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Linode-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Linode-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "nscale",
+      "provider": "Nscale",
+      "note": "GPU neocloud",
+      "analysis_run": "2026-06-30",
+      "dimensions": {
+        "cost": "Gap",
+        "granularity": "Partial",
+        "allocation": "Partial",
+        "coverage": "Gap",
+        "focus_shape": "Partial"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Nscale-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Nscale-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "fluidstack",
+      "provider": "Fluidstack",
+      "note": "GPU cloud",
+      "analysis_run": "2026-06-30",
+      "dimensions": {
+        "cost": "Gap",
+        "granularity": "Gap",
+        "allocation": "Partial",
+        "coverage": "Gap",
+        "focus_shape": "Gap"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Fluidstack-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Fluidstack-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "genesiscloud",
+      "provider": "Genesis Cloud",
+      "note": "GPU cloud",
+      "analysis_run": "2026-06-30",
+      "dimensions": {
+        "cost": "Gap",
+        "granularity": "Gap",
+        "allocation": "Partial",
+        "coverage": "Gap",
+        "focus_shape": "Gap"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/GenesisCloud-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/GenesisCloud-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "hyperbolic",
+      "provider": "Hyperbolic",
+      "note": "GPU / inference marketplace",
+      "analysis_run": "2026-07-01",
+      "dimensions": {
+        "cost": "Gap",
+        "granularity": "Partial",
+        "allocation": "Partial",
+        "coverage": "Gap",
+        "focus_shape": "Gap"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Hyperbolic-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Hyperbolic-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "salad",
+      "provider": "Salad",
+      "note": "distributed GPU",
+      "analysis_run": "2026-07-01",
+      "dimensions": {
+        "cost": "Gap",
+        "granularity": "Partial",
+        "allocation": "Partial",
+        "coverage": "Gap",
+        "focus_shape": "Gap"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Salad-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Salad-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "olakrutrim",
+      "provider": "Ola Krutrim",
+      "note": "sovereign AI cloud, India",
+      "analysis_run": "2026-07-01",
+      "dimensions": {
+        "cost": "Gap",
+        "granularity": "Gap",
+        "allocation": "Partial",
+        "coverage": "Gap",
+        "focus_shape": "Gap"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/OlaKrutrim-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/OlaKrutrim-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "yotta",
+      "provider": "Yotta",
+      "note": "sovereign cloud, India",
+      "analysis_run": "2026-07-01",
+      "dimensions": {
+        "cost": "Gap",
+        "granularity": "Partial",
+        "allocation": "Partial",
+        "coverage": "Gap",
+        "focus_shape": "Gap"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Yotta-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Yotta-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "sakurainternet",
+      "provider": "Sakura Internet",
+      "note": "sovereign cloud, Japan",
+      "analysis_run": "2026-07-01",
+      "dimensions": {
+        "cost": "Gap",
+        "granularity": "Gap",
+        "allocation": "Gap",
+        "coverage": "Gap",
+        "focus_shape": "Gap"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/SakuraInternet-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/SakuraInternet-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "evroc",
+      "provider": "evroc",
+      "note": "sovereign cloud, Europe",
+      "analysis_run": "2026-07-06",
+      "dimensions": {
+        "cost": "Gap",
+        "granularity": "Gap",
+        "allocation": "Gap",
+        "coverage": "Gap",
+        "focus_shape": "Gap"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Evroc-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Evroc-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "happyrobot",
+      "provider": "HappyRobot",
+      "note": "AI voice agents, logistics",
+      "analysis_run": "2026-08-04",
+      "dimensions": {
+        "cost": "Gap",
+        "granularity": "Partial",
+        "allocation": "Partial",
+        "coverage": "Gap",
+        "focus_shape": "Gap"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/HappyRobot-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/HappyRobot-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "docker",
+      "provider": "Docker",
+      "note": "dev platform",
+      "analysis_run": "2026-11-17",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Partial",
+        "allocation": "Gap",
+        "coverage": "Partial",
+        "focus_shape": "Gap"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Docker-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Docker-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "fastly",
+      "provider": "Fastly",
+      "note": "edge platform",
+      "analysis_run": "2026-11-17",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Partial",
+        "allocation": "Partial",
+        "coverage": "Partial",
+        "focus_shape": "Partial"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Fastly-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Fastly-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "harness",
+      "provider": "Harness",
+      "note": "dev platform",
+      "analysis_run": "2026-11-17",
+      "dimensions": {
+        "cost": "Gap",
+        "granularity": "Partial",
+        "allocation": "Partial",
+        "coverage": "Gap",
+        "focus_shape": "Gap"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Harness-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Harness-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "heroku",
+      "provider": "Heroku",
+      "note": "PaaS",
+      "analysis_run": "2026-11-17",
+      "dimensions": {
+        "cost": "Gap",
+        "granularity": "Strong",
+        "allocation": "Strong",
+        "coverage": "Partial",
+        "focus_shape": "Partial"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Heroku-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Heroku-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "nvidia",
+      "provider": "NVIDIA",
+      "note": "AI infrastructure",
+      "analysis_run": "2026-11-17",
+      "dimensions": {
+        "cost": "Gap",
+        "granularity": "Strong",
+        "allocation": "Strong",
+        "coverage": "Partial",
+        "focus_shape": "Partial"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/NVIDIA-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/NVIDIA-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "planetscale",
+      "provider": "PlanetScale",
+      "note": "database",
+      "analysis_run": "2026-11-17",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Gap",
+        "allocation": "Partial",
+        "coverage": "Partial",
+        "focus_shape": "Gap"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/PlanetScale-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/PlanetScale-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "pulumi",
+      "provider": "Pulumi",
+      "note": "dev platform",
+      "analysis_run": "2026-11-17",
+      "dimensions": {
+        "cost": "Gap",
+        "granularity": "Strong",
+        "allocation": "Gap",
+        "coverage": "Partial",
+        "focus_shape": "Gap"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Pulumi-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Pulumi-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "redpanda",
+      "provider": "Redpanda",
+      "note": "data streaming",
+      "analysis_run": "2026-11-17",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Partial",
+        "allocation": "Partial",
+        "coverage": "Partial",
+        "focus_shape": "Partial"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Redpanda-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Redpanda-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "snyk",
+      "provider": "Snyk",
+      "note": "security",
+      "analysis_run": "2026-11-17",
+      "dimensions": {
+        "cost": "Gap",
+        "granularity": "Strong",
+        "allocation": "Strong",
+        "coverage": "Partial",
+        "focus_shape": "Gap"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Snyk-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Snyk-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "splunk",
+      "provider": "Splunk",
+      "note": "observability",
+      "analysis_run": "2026-11-17",
+      "dimensions": {
+        "cost": "Gap",
+        "granularity": "Strong",
+        "allocation": "Strong",
+        "coverage": "Partial",
+        "focus_shape": "Gap"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Splunk-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Splunk-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "supabase",
+      "provider": "Supabase",
+      "note": "database",
+      "analysis_run": "2026-11-17",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Gap",
+        "allocation": "Partial",
+        "coverage": "Partial",
+        "focus_shape": "Gap"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Supabase-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Supabase-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "twilio",
+      "provider": "Twilio",
+      "note": "communications",
+      "analysis_run": "2026-11-17",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Strong",
+        "allocation": "Partial",
+        "coverage": "Partial",
+        "focus_shape": "Partial"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Twilio-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Twilio-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "zoom",
+      "provider": "Zoom",
+      "note": "SaaS",
+      "analysis_run": "2026-11-18",
+      "dimensions": {
+        "cost": "Partial",
+        "granularity": "Partial",
+        "allocation": "Partial",
+        "coverage": "Partial",
+        "focus_shape": "Partial"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Zoom-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Zoom-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "echoai",
+      "provider": "Echo",
+      "note": "security",
+      "analysis_run": "2026-11-17",
+      "dimensions": {
+        "cost": "Gap",
+        "granularity": "Gap",
+        "allocation": "Gap",
+        "coverage": "Gap",
+        "focus_shape": "Gap"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/EchoAI-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/EchoAI-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "infros",
+      "provider": "InfrOS",
+      "note": "AI platform",
+      "analysis_run": "2026-11-17",
+      "dimensions": {
+        "cost": "Gap",
+        "granularity": "Gap",
+        "allocation": "Gap",
+        "coverage": "Gap",
+        "focus_shape": "Gap"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/InfrOS-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/InfrOS-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "kong-konnect",
+      "provider": "Kong",
+      "note": "Konnect own charges",
+      "analysis_run": "2026-11-17",
+      "dimensions": {
+        "cost": "Gap",
+        "granularity": "Gap",
+        "allocation": "Partial",
+        "coverage": "Gap",
+        "focus_shape": "Gap"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Kong-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Kong-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "perfectscale",
+      "provider": "PerfectScale",
+      "note": "Kubernetes optimization",
+      "analysis_run": "2026-11-17",
+      "dimensions": {
+        "cost": "Gap",
+        "granularity": "Gap",
+        "allocation": "Gap",
+        "coverage": "Gap",
+        "focus_shape": "Gap"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/PerfectScale-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/PerfectScale-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "postman",
+      "provider": "Postman",
+      "note": "dev platform",
+      "analysis_run": "2026-11-17",
+      "dimensions": {
+        "cost": "Gap",
+        "granularity": "Gap",
+        "allocation": "Gap",
+        "coverage": "Gap",
+        "focus_shape": "Gap"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Postman-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Postman-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "sedai",
+      "provider": "Sedai",
+      "note": "cloud optimization",
+      "analysis_run": "2026-11-17",
+      "dimensions": {
+        "cost": "Gap",
+        "granularity": "Gap",
+        "allocation": "Gap",
+        "coverage": "Gap",
+        "focus_shape": "Gap"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Sedai-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Sedai-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "tigris",
+      "provider": "Tigris",
+      "note": "object storage",
+      "analysis_run": "2026-11-17",
+      "dimensions": {
+        "cost": "Gap",
+        "granularity": "Gap",
+        "allocation": "Gap",
+        "coverage": "Gap",
+        "focus_shape": "Gap"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Tigris-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Tigris-FOCUS-Gap-Analysis.md"
+    },
+    {
+      "id": "traversal",
+      "provider": "Traversal",
+      "note": "AI SRE",
+      "analysis_run": "2026-11-17",
+      "dimensions": {
+        "cost": "Gap",
+        "granularity": "Gap",
+        "allocation": "Gap",
+        "coverage": "Gap",
+        "focus_shape": "Gap"
+      },
+      "overall": "Not yet aligned (per public docs)",
+      "foundation_status": null,
+      "foundation_focus_version": null,
+      "community_band": "Not yet aligned (per public docs)",
+      "report_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Traversal-FOCUS-Gap-Analysis.html",
+      "markdown_url": "https://bnelford.github.io/focus-gap-analyses/analyses/Traversal-FOCUS-Gap-Analysis.md"
+    }
+  ]
+}

@@ -10,6 +10,11 @@ There are 99 reports. Each has an "Analysis run" date and a readiness band from 
 - [By company](https://bnelford.github.io/focus-gap-analyses/by-company.html): Every report, listed alphabetically.
 - [Disclaimer](https://bnelford.github.io/focus-gap-analyses/DISCLAIMER.md): What these reports are and are not.
 
+## Data
+
+- [Ratings](https://bnelford.github.io/focus-gap-analyses/data/ratings.json): Every scorecard row as JSON, with its run date and report links.
+- [Rating history](https://bnelford.github.io/focus-gap-analyses/data/rating-history.json): Dated changes since November 20, 2026, oldest first.
+
 ## Reports
 
 - [Adobe & FOCUS: Data Generator Gap Analysis](https://bnelford.github.io/focus-gap-analyses/analyses/Adobe-FOCUS-Gap-Analysis.md): Not yet aligned (per public docs)

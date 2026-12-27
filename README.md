@@ -1,7 +1,7 @@
 # FOCUS gap analyses
 
 [![Unofficial community project](https://img.shields.io/badge/unofficial-community%20project-c5f24a?labelColor=0a0a0b)](DISCLAIMER.md)
-[![Website](https://img.shields.io/website?url=https%3A%2F%2Fbnelford.github.io%2Ffocus%2Ffocus-gap-analyses%2F&label=site)](https://bnelford.github.io/focus-gap-analyses/)
+[![Website](https://img.shields.io/website?url=https%3A%2F%2Fbnelford.github.io%2Ffocus-gap-analyses%2F&label=site)](https://bnelford.github.io/focus-gap-analyses/)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-555)](LICENSE)
 [![Docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-555)](LICENSE-DOCS)
 [![Last commit](https://img.shields.io/github/last-commit/bnelford/focus-gap-analyses)](https://github.com/bnelford/focus-gap-analyses/commits/main)
@@ -30,7 +30,28 @@ Pages use the [bf design system](https://github.com/bnelford/bf-design-system) (
 ## What's in the repo
 
 - Written analyses, one markdown file per vendor, in [analyses/](analyses/).
-- The full red-amber-green readiness dashboard and a by-company index in [index/](index/), covering all 99 reports. Linode and Kong each appear twice on the scorecard, once per billing surface, so the scorecard has 100 rows.
+- The full red-amber-green readiness dashboard and a by-company index in [index/](index/), covering all 99 reports. Linode and Kong each appear twice on the scorecard, once per billing surface, so the scorecard has 101 rows.
+- The history of rating changes in [data/rating-history.json](data/rating-history.json).
+
+## Ratings as data
+
+- [ratings.json](https://bnelford.github.io/focus-gap-analyses/data/ratings.json): every scorecard row, with its five dimension scores, overall label, run date, and report links.
+- [rating-history.json](https://bnelford.github.io/focus-gap-analyses/data/rating-history.json): dated changes since the first full scorecard on November 20, 2026.
+
+The scorecard stays the source of truth for ratings. After changing a rating or an "Analysis run" date, record it before building:
+
+```sh
+python3 scripts/ratings.py record
+python3 scripts/build_pages.py
+```
+
+The build fails if a change has not been recorded. Each change in the history has a `basis`, because a different rating does not always mean the vendor changed something:
+
+- `new_reading`: the report was run again. The vendor may have changed its export, or the new reading may have corrected the old one.
+- `foundation_status`: only the FinOps Foundation status shown on the scorecard changed.
+- `scorecard_edit`: a rating changed without a new run date.
+
+A `reviewed` event means the report was run again and no rating changed. `foundation_status` and `foundation_focus_version` in `ratings.json` are official Foundation statuses, not ratings from this repo. Where one is set, `community_band` is null.
 
 ## What this repo is
 

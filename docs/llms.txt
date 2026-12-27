@@ -15,6 +15,7 @@ There are 99 reports. Each has an "Analysis run" date and a readiness band from 
 
 - [Ratings](https://bnelford.github.io/focus-gap-analyses/data/ratings.json): Every scorecard row as JSON, with its run date and report links.
 - [Rating history](https://bnelford.github.io/focus-gap-analyses/data/rating-history.json): Dated changes since November 20, 2026, oldest first.
+- [Rating changes feed](https://bnelford.github.io/focus-gap-analyses/feed.xml): The same changes as RSS, newest first, each with its reason.
 
 ## Reports
 

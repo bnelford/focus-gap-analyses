@@ -33,7 +33,8 @@ import posixpath
 import re
 import shutil
 import sys
-from datetime import date
+from datetime import date, datetime, timezone
+from email.utils import format_datetime
 from pathlib import Path
 from string import Template
 from urllib.parse import quote, unquote
@@ -97,6 +98,7 @@ WORDMARK_IMG = (
 HEAD = """<meta name="theme-color" content="#0a0a0b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23c5f24a'/%3E%3Crect x='6' y='6' width='3' height='12' rx='1.5' fill='%230a0a0b'/%3E%3Crect x='10.5' y='9' width='3' height='9' rx='1.5' fill='%230a0a0b'/%3E%3Crect x='15' y='12' width='3' height='6' rx='1.5' fill='%230a0a0b'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('bf-js')</script>
+<link rel="alternate" type="application/rss+xml" title="FOCUS gap analyses: rating changes" href="{base}feed.xml">
 <link rel="stylesheet" href="{base}design/bf.css">
 <script src="{base}design/bf.js" defer></script>
 <script src="{base}assets/agent-toggle.js?v=1" defer></script>"""
@@ -664,6 +666,85 @@ def lookup_parts(rows: list[dict], events: list[dict]) -> dict[str, str]:
             "statuses": "".join(f"<option>{html.escape(s)}</option>" for s in statuses)}
 
 
+FEED_LIMIT = 100
+FEED_REASONS = {
+    "new_reading": "The report was run again. The provider may have changed its export, or the new reading may have"
+                   " corrected the old one.",
+    "foundation_status": "The FinOps Foundation status shown on the scorecard was updated. This is not a rating from"
+                         " this project.",
+    "scorecard_edit": "The scorecard was edited without a new analysis run.",
+}
+
+
+def rating_feed(rows: list[dict], events: list[dict]) -> str:
+    """RSS 2.0 feed of rating changes, newest first, each with its reason.
+
+    Leaves out the first scorecard, which would be one entry per provider, and
+    runs that changed no rating. Dates come from the history, so a rebuild with
+    no new events writes the same file.
+    """
+    def x(v: str) -> str:
+        return html.escape(v, quote=False)
+
+    def stamp(iso: str) -> str:
+        # The history records days, not times; noon UTC is the same day in most time zones.
+        return format_datetime(datetime.combine(date.fromisoformat(iso), datetime.min.time(), timezone.utc)
+                               .replace(hour=12), usegmt=True)
+
+    current = {r["id"]: r for r in rows}
+    names = [r["provider"] for r in rows]
+    items, seen = [], {}
+    for e in events:
+        if e["event"] == "reviewed" or (e["event"] == "added" and e["date"] == events[0]["date"]):
+            continue
+        # Readers use the guid to tell entries apart, so it must never change once published.
+        key = f"{e['date']}/{e['id']}"
+        seen[key] = seen.get(key, 0) + 1
+        guid = f"tag:bnelford.github.io,2026:focus-gap-analyses/{key}" + (f"/{seen[key]}" if seen[key] > 1 else "")
+
+        row = current.get(e["id"])
+        name = e["provider"]
+        if row and names.count(row["provider"]) > 1:
+            name += f" ({row['note']})"
+        body = []
+        if e["event"] == "added":
+            title = f"{name}: added to the scorecard, {e['ratings']['overall']}"
+            body.append("<p>New on the scorecard.</p>")
+            pairs = [f"{DIMENSION_LABELS[f]}: {v}" for f, v in e["ratings"].items()]
+        elif e["event"] == "removed":
+            title = f"{name}: removed from the scorecard"
+            pairs = []
+        else:
+            pairs = [f"{DIMENSION_LABELS[f]}: {c['from']} to {c['to']}" for f, c in e["changes"].items()]
+            title = f"{name}: {BASIS_LABELS[e['basis']].lower().replace('finops foundation', 'FinOps Foundation')}, " + "; ".join(
+                f"{DIMENSION_LABELS[f]} {c['from']} to {c['to']}" for f, c in e["changes"].items())
+            body.append(f"<p>{x(FEED_REASONS[e['basis']])}</p>")
+        if pairs:
+            body.append("<ul>" + "".join(f"<li>{x(p)}</li>" for p in pairs) + "</ul>")
+        if "analysis_run" in e:
+            was = f" (previously {long_date(e['previous_analysis_run'])})" if "previous_analysis_run" in e else ""
+            body.append(f"<p>Analysis run: {long_date(e['analysis_run'])}{was}.</p>")
+        body.append("<p>Unofficial community reading of public documentation. Not a certification result.</p>")
+        link = SITE_URL + (f"analyses/{quote(row['stem'])}.html" if row else "")
+        items.append(f"<item>\n<title>{x(title)}</title>\n<link>{x(link)}</link>\n"
+                     f'<guid isPermaLink="false">{x(guid)}</guid>\n<pubDate>{stamp(e["date"])}</pubDate>\n'
+                     f"<description>{x(''.join(body))}</description>\n</item>")
+    newest = "\n".join(reversed(items[-FEED_LIMIT:]))
+    return f"""<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>FOCUS gap analyses: rating changes (unofficial)</title>
+<link>{SITE_URL}</link>
+<atom:link href="{SITE_URL}feed.xml" rel="self" type="application/rss+xml"/>
+<description>Changes to the FOCUS readiness scorecard, with the reason for each. An unofficial community project by Beau Nelford, not a FOCUS, FinOps Foundation, or Linux Foundation publication.</description>
+<language>en</language>
+<lastBuildDate>{stamp(events[-1]["date"])}</lastBuildDate>
+{newest}
+</channel>
+</rss>
+"""
+
+
 def llms_txt(b: Builder, expected: int) -> str:
     lines = [
         "# FOCUS gap analyses (unofficial)",
@@ -688,6 +769,7 @@ def llms_txt(b: Builder, expected: int) -> str:
         "",
         f"- [Ratings]({SITE_URL}data/ratings.json): Every scorecard row as JSON, with its run date and report links.",
         f"- [Rating history]({SITE_URL}data/rating-history.json): Dated changes since November 20, 2026, oldest first.",
+        f"- [Rating changes feed]({SITE_URL}feed.xml): The same changes as RSS, newest first, each with its reason.",
         "",
         "## Reports",
         "",
@@ -778,6 +860,7 @@ def build(expected: int) -> int:
 
     b.write("data/ratings.json", ratings.published_ratings(rows))
     b.write("data/rating-history.json", ratings.published_history(events))
+    b.write("feed.xml", rating_feed(rows, events))
     b.write("llms.txt", llms_txt(b, len(sources)))
 
     for asset in sorted(b.assets - b.written):

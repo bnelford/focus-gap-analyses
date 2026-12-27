@@ -37,6 +37,7 @@ Pages use the [bf design system](https://github.com/bnelford/bf-design-system) (
 
 - [ratings.json](https://bnelford.github.io/focus-gap-analyses/data/ratings.json): every scorecard row, with its five dimension scores, overall label, run date, and report links.
 - [rating-history.json](https://bnelford.github.io/focus-gap-analyses/data/rating-history.json): dated changes since the first full scorecard on November 20, 2026.
+- [feed.xml](https://bnelford.github.io/focus-gap-analyses/feed.xml): an RSS feed of those changes, newest first, each with its reason. It leaves out report runs that changed no rating.
 
 The scorecard stays the source of truth for ratings. After changing a rating or an "Analysis run" date, record it before building:
 

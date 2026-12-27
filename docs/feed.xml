@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>FOCUS gap analyses: rating changes (unofficial)</title>
+<link>https://bnelford.github.io/focus-gap-analyses/</link>
+<atom:link href="https://bnelford.github.io/focus-gap-analyses/feed.xml" rel="self" type="application/rss+xml"/>
+<description>Changes to the FOCUS readiness scorecard, with the reason for each. An unofficial community project by Beau Nelford, not a FOCUS, FinOps Foundation, or Linux Foundation publication.</description>
+<language>en</language>
+<lastBuildDate>Mon, 14 Dec 2026 12:00:00 GMT</lastBuildDate>
+<item>
+<title>StackIt: report run again, Cost Strong to Partial; Allocation Partial to Strong; Coverage Strong to Partial</title>
+<link>https://bnelford.github.io/focus-gap-analyses/analyses/StackIt-FOCUS-Gap-Analysis.html</link>
+<guid isPermaLink="false">tag:bnelford.github.io,2026:focus-gap-analyses/2026-12-14/stackit</guid>
+<pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+<description>&lt;p&gt;The report was run again. The provider may have changed its export, or the new reading may have corrected the old one.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Cost: Strong to Partial&lt;/li&gt;&lt;li&gt;Allocation: Partial to Strong&lt;/li&gt;&lt;li&gt;Coverage: Strong to Partial&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Analysis run: December 14, 2026 (previously July 6, 2026).&lt;/p&gt;&lt;p&gt;Unofficial community reading of public documentation. Not a certification result.&lt;/p&gt;</description>
+</item>
+<item>
+<title>Snowflake: report run again, FOCUS shape Gap to Strong</title>
+<link>https://bnelford.github.io/focus-gap-analyses/analyses/Snowflake-FOCUS-Gap-Analysis.html</link>
+<guid isPermaLink="false">tag:bnelford.github.io,2026:focus-gap-analyses/2026-12-14/snowflake</guid>
+<pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+<description>&lt;p&gt;The report was run again. The provider may have changed its export, or the new reading may have corrected the old one.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;FOCUS shape: Gap to Strong&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Analysis run: December 14, 2026 (previously July 6, 2026).&lt;/p&gt;&lt;p&gt;Unofficial community reading of public documentation. Not a certification result.&lt;/p&gt;</description>
+</item>
+<item>
+<title>Pinecone: added to the scorecard, Supported v1.4</title>
+<link>https://bnelford.github.io/focus-gap-analyses/analyses/Pinecone-FOCUS-Gap-Analysis.html</link>
+<guid isPermaLink="false">tag:bnelford.github.io,2026:focus-gap-analyses/2026-12-14/pinecone</guid>
+<pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+<description>&lt;p&gt;New on the scorecard.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Cost: Partial&lt;/li&gt;&lt;li&gt;Granularity: Strong&lt;/li&gt;&lt;li&gt;Allocation: Strong&lt;/li&gt;&lt;li&gt;Coverage: Partial&lt;/li&gt;&lt;li&gt;FOCUS shape: Strong&lt;/li&gt;&lt;li&gt;Overall: Supported v1.4&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Analysis run: December 14, 2026.&lt;/p&gt;&lt;p&gt;Unofficial community reading of public documentation. Not a certification result.&lt;/p&gt;</description>
+</item>
+<item>
+<title>OVHcloud: report run again, Granularity Strong to Partial; Coverage Strong to Partial; FOCUS shape Partial to Strong</title>
+<link>https://bnelford.github.io/focus-gap-analyses/analyses/OVHcloud-FOCUS-Gap-Analysis.html</link>
+<guid isPermaLink="false">tag:bnelford.github.io,2026:focus-gap-analyses/2026-12-14/ovhcloud</guid>
+<pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+<description>&lt;p&gt;The report was run again. The provider may have changed its export, or the new reading may have corrected the old one.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Granularity: Strong to Partial&lt;/li&gt;&lt;li&gt;Coverage: Strong to Partial&lt;/li&gt;&lt;li&gt;FOCUS shape: Partial to Strong&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Analysis run: December 14, 2026 (previously June 30, 2026).&lt;/p&gt;&lt;p&gt;Unofficial community reading of public documentation. Not a certification result.&lt;/p&gt;</description>
+</item>
+<item>
+<title>MongoDB: report run again, Cost Partial to Strong; FOCUS shape Partial to Strong</title>
+<link>https://bnelford.github.io/focus-gap-analyses/analyses/MongoDB-FOCUS-Gap-Analysis.html</link>
+<guid isPermaLink="false">tag:bnelford.github.io,2026:focus-gap-analyses/2026-12-14/mongodb</guid>
+<pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+<description>&lt;p&gt;The report was run again. The provider may have changed its export, or the new reading may have corrected the old one.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Cost: Partial to Strong&lt;/li&gt;&lt;li&gt;FOCUS shape: Partial to Strong&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Analysis run: December 14, 2026 (previously July 6, 2026).&lt;/p&gt;&lt;p&gt;Unofficial community reading of public documentation. Not a certification result.&lt;/p&gt;</description>
+</item>
+<item>
+<title>Magalu: report run again, Cost Strong to Partial; Allocation Strong to Gap; Coverage Strong to Partial</title>
+<link>https://bnelford.github.io/focus-gap-analyses/analyses/magalu-FOCUS-Gap-Analysis.html</link>
+<guid isPermaLink="false">tag:bnelford.github.io,2026:focus-gap-analyses/2026-12-14/magalu</guid>
+<pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+<description>&lt;p&gt;The report was run again. The provider may have changed its export, or the new reading may have corrected the old one.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Cost: Strong to Partial&lt;/li&gt;&lt;li&gt;Allocation: Strong to Gap&lt;/li&gt;&lt;li&gt;Coverage: Strong to Partial&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Analysis run: December 14, 2026 (previously June 25, 2026).&lt;/p&gt;&lt;p&gt;Unofficial community reading of public documentation. Not a certification result.&lt;/p&gt;</description>
+</item>
+<item>
+<title>CoreWeave: report run again, Cost Strong to Gap; Allocation Partial to Gap; Coverage Strong to Partial</title>
+<link>https://bnelford.github.io/focus-gap-analyses/analyses/CoreWeave-FOCUS-Gap-Analysis.html</link>
+<guid isPermaLink="false">tag:bnelford.github.io,2026:focus-gap-analyses/2026-12-14/coreweave</guid>
+<pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+<description>&lt;p&gt;The report was run again. The provider may have changed its export, or the new reading may have corrected the old one.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Cost: Strong to Gap&lt;/li&gt;&lt;li&gt;Allocation: Partial to Gap&lt;/li&gt;&lt;li&gt;Coverage: Strong to Partial&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Analysis run: December 14, 2026 (previously June 25, 2026).&lt;/p&gt;&lt;p&gt;Unofficial community reading of public documentation. Not a certification result.&lt;/p&gt;</description>
+</item>
+<item>
+<title>Cloudflare: report run again, Cost Partial to Strong</title>
+<link>https://bnelford.github.io/focus-gap-analyses/analyses/Cloudflare-FOCUS-Gap-Analysis.html</link>
+<guid isPermaLink="false">tag:bnelford.github.io,2026:focus-gap-analyses/2026-12-14/cloudflare</guid>
+<pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+<description>&lt;p&gt;The report was run again. The provider may have changed its export, or the new reading may have corrected the old one.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Cost: Partial to Strong&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Analysis run: December 14, 2026 (previously August 3, 2026).&lt;/p&gt;&lt;p&gt;Unofficial community reading of public documentation. Not a certification result.&lt;/p&gt;</description>
+</item>
+<item>
+<title>StackIt: FinOps Foundation status updated, Overall Partially aligned to Supported v1.2</title>
+<link>https://bnelford.github.io/focus-gap-analyses/analyses/StackIt-FOCUS-Gap-Analysis.html</link>
+<guid isPermaLink="false">tag:bnelford.github.io,2026:focus-gap-analyses/2026-12-13/stackit</guid>
+<pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+<description>&lt;p&gt;The FinOps Foundation status shown on the scorecard was updated. This is not a rating from this project.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Overall: Partially aligned to Supported v1.2&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Analysis run: July 6, 2026.&lt;/p&gt;&lt;p&gt;Unofficial community reading of public documentation. Not a certification result.&lt;/p&gt;</description>
+</item>
+<item>
+<title>Snowflake: FinOps Foundation status updated, Overall Not yet aligned (per public docs) to Supported v1.3</title>
+<link>https://bnelford.github.io/focus-gap-analyses/analyses/Snowflake-FOCUS-Gap-Analysis.html</link>
+<guid isPermaLink="false">tag:bnelford.github.io,2026:focus-gap-analyses/2026-12-13/snowflake</guid>
+<pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+<description>&lt;p&gt;The FinOps Foundation status shown on the scorecard was updated. This is not a rating from this project.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Overall: Not yet aligned (per public docs) to Supported v1.3&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Analysis run: July 6, 2026.&lt;/p&gt;&lt;p&gt;Unofficial community reading of public documentation. Not a certification result.&lt;/p&gt;</description>
+</item>
+<item>
+<title>OVHcloud: FinOps Foundation status updated, Overall Supported v1.0 to Supported v1.3</title>
+<link>https://bnelford.github.io/focus-gap-analyses/analyses/OVHcloud-FOCUS-Gap-Analysis.html</link>
+<guid isPermaLink="false">tag:bnelford.github.io,2026:focus-gap-analyses/2026-12-13/ovhcloud</guid>
+<pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+<description>&lt;p&gt;The FinOps Foundation status shown on the scorecard was updated. This is not a rating from this project.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Overall: Supported v1.0 to Supported v1.3&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Analysis run: June 30, 2026.&lt;/p&gt;&lt;p&gt;Unofficial community reading of public documentation. Not a certification result.&lt;/p&gt;</description>
+</item>
+<item>
+<title>MongoDB: FinOps Foundation status updated, Overall Partially aligned to Supported v1.3</title>
+<link>https://bnelford.github.io/focus-gap-analyses/analyses/MongoDB-FOCUS-Gap-Analysis.html</link>
+<guid isPermaLink="false">tag:bnelford.github.io,2026:focus-gap-analyses/2026-12-13/mongodb</guid>
+<pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+<description>&lt;p&gt;The FinOps Foundation status shown on the scorecard was updated. This is not a rating from this project.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Overall: Partially aligned to Supported v1.3&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Analysis run: July 6, 2026.&lt;/p&gt;&lt;p&gt;Unofficial community reading of public documentation. Not a certification result.&lt;/p&gt;</description>
+</item>
+<item>
+<title>Magalu: FinOps Foundation status updated, Overall Partially aligned to Supported v1.0</title>
+<link>https://bnelford.github.io/focus-gap-analyses/analyses/magalu-FOCUS-Gap-Analysis.html</link>
+<guid isPermaLink="false">tag:bnelford.github.io,2026:focus-gap-analyses/2026-12-13/magalu</guid>
+<pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+<description>&lt;p&gt;The FinOps Foundation status shown on the scorecard was updated. This is not a rating from this project.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Overall: Partially aligned to Supported v1.0&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Analysis run: June 25, 2026.&lt;/p&gt;&lt;p&gt;Unofficial community reading of public documentation. Not a certification result.&lt;/p&gt;</description>
+</item>
+<item>
+<title>IBM Cloud: FinOps Foundation status updated, Overall Partially aligned to Supported v1.2</title>
+<link>https://bnelford.github.io/focus-gap-analyses/analyses/IBMCloud-FOCUS-Gap-Analysis.html</link>
+<guid isPermaLink="false">tag:bnelford.github.io,2026:focus-gap-analyses/2026-12-13/ibmcloud</guid>
+<pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+<description>&lt;p&gt;The FinOps Foundation status shown on the scorecard was updated. This is not a rating from this project.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Overall: Partially aligned to Supported v1.2&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Analysis run: June 26, 2026.&lt;/p&gt;&lt;p&gt;Unofficial community reading of public documentation. Not a certification result.&lt;/p&gt;</description>
+</item>
+<item>
+<title>CoreWeave: FinOps Foundation status updated, Overall Partially aligned to Supported v1.0</title>
+<link>https://bnelford.github.io/focus-gap-analyses/analyses/CoreWeave-FOCUS-Gap-Analysis.html</link>
+<guid isPermaLink="false">tag:bnelford.github.io,2026:focus-gap-analyses/2026-12-13/coreweave</guid>
+<pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+<description>&lt;p&gt;The FinOps Foundation status shown on the scorecard was updated. This is not a rating from this project.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Overall: Partially aligned to Supported v1.0&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Analysis run: June 25, 2026.&lt;/p&gt;&lt;p&gt;Unofficial community reading of public documentation. Not a certification result.&lt;/p&gt;</description>
+</item>
+<item>
+<title>Cloudflare: FinOps Foundation status updated, Overall Partially aligned to Supported v1.0</title>
+<link>https://bnelford.github.io/focus-gap-analyses/analyses/Cloudflare-FOCUS-Gap-Analysis.html</link>
+<guid isPermaLink="false">tag:bnelford.github.io,2026:focus-gap-analyses/2026-12-13/cloudflare</guid>
+<pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+<description>&lt;p&gt;The FinOps Foundation status shown on the scorecard was updated. This is not a rating from this project.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Overall: Partially aligned to Supported v1.0&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Analysis run: August 3, 2026.&lt;/p&gt;&lt;p&gt;Unofficial community reading of public documentation. Not a certification result.&lt;/p&gt;</description>
+</item>
+</channel>
+</rss>

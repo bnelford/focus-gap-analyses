@@ -6,7 +6,7 @@
 <title>Look up a provider</title>
 <meta name="description" content="Search and filter the FOCUS readiness ratings, compare up to three providers side by side, and see what changed and why.">
 <!--bf:head-->
-<script src="assets/lookup.js?v=1" defer></script>
+<script src="assets/lookup.js?v=2" defer></script>
 <style>
   /* Lookup specifics on top of bf.css; colors come from bf tokens only. */
   .lk [hidden] { display: none !important; }
@@ -30,6 +30,9 @@
   .lk-card.is-picked { box-shadow: inset 0 0 0 2px var(--bf-accent-fg); }
   .lk-card h2 { margin: 0; font-size: 1.125rem; letter-spacing: -.02em; line-height: 1.3; }
   .lk-card h2 a { color: var(--bf-fg); }
+  .lk-cat { margin: 0 0 4px; color: var(--bf-fg-2); font-size: .75rem; font-weight: 600; }
+  .lk-docs { margin: 8px 0 0; font-size: .8125rem; }
+  .lk-docs a { display: inline-flex; align-items: center; min-height: 44px; }
   .lk-note { margin: 2px 0 10px; color: var(--bf-fg-2); font-size: .8125rem; }
   .lk-scores { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 12px 0; }
   .lk-scores div { display: flex; flex-direction: column; justify-content: space-between; gap: 2px; padding: 6px 2px; border-radius: 8px; text-align: center; }
@@ -53,7 +56,7 @@
   .lk-remove { display: block; margin: 0 auto; min-height: 44px; padding: 0 6px; border: 0; background: none; color: var(--bf-accent-fg); font: 600 .8125rem/1 var(--bf-sans); cursor: pointer; }
   /* Left side only: the Human | Machine toggle sits at the bottom right. */
   .lk-jump { position: fixed; left: 16px; bottom: 16px; z-index: var(--bf-z-sticky); box-shadow: 0 6px 20px rgba(0, 0, 0, .25); }
-  @media (min-width: 760px) { .lk-form { grid-template-columns: 2fr 1fr 1fr; } .lk-form .lk-q { grid-column: auto; } }
+  @media (min-width: 760px) { .lk-form { grid-template-columns: 2fr 2fr 1fr 1fr; } .lk-form .lk-q { grid-column: auto; } }
   @media (max-width: 359px) { .lk-jump { left: 8px; padding: 0 12px; font-size: .875rem; } .lk-scores { grid-template-columns: repeat(3, 1fr); } }
   @media print { .lk-form, .lk-jump, .lk-pick { display: none; } }
 </style>
@@ -71,6 +74,7 @@
     </header>
     <form class="lk-form lk-js" id="lk-form" role="search">
       <label class="bf-field lk-q"><span>Provider</span><input class="bf-input" type="search" name="q" placeholder="Snowflake, GPU cloud, observability" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label>
+      <label class="bf-field lk-q"><span>Category</span><select class="bf-select" name="category"><option value="">Any</option><!--lookup:categories--></select></label>
       <label class="bf-field"><span>Overall</span><select class="bf-select" name="status"><option value="">Any</option><!--lookup:statuses--></select></label>
       <label class="bf-field"><span>Sort by</span><select class="bf-select" name="sort"><option value="">Best rated first</option><option value="name">Name</option><option value="run">Latest analysis</option></select></label>
       <details class="lk-more"><summary>Filter by dimension</summary><div class="lk-dims"><!--lookup:dimensions--></div></details>
@@ -85,7 +89,7 @@
 <!--lookup:cards-->
     </ul>
     <button class="bf-btn lk-jump" type="button" id="lk-jump" hidden></button>
-    <p class="bf-caption">Ratings are readings of public documentation on each analysis date. Certified Conformant and Supported are FinOps Foundation statuses, not ratings from this project. A rating can change because the report was run again, not because the provider changed. Data: <a href="https://bnelford.github.io/focus-gap-analyses/data/ratings.json">ratings</a> and <a href="https://bnelford.github.io/focus-gap-analyses/data/rating-history.json">change history</a>. Follow new changes with the <a href="https://bnelford.github.io/focus-gap-analyses/feed.xml">RSS feed</a>.</p>
+    <p class="bf-caption">Ratings are readings of public documentation on each analysis date. Certified Conformant and Supported are FinOps Foundation statuses, not ratings from this project. Categories are editorial. A rating can change because the report was run again, not because the provider changed. Data: <a href="https://bnelford.github.io/focus-gap-analyses/data/ratings.json">ratings</a> and <a href="https://bnelford.github.io/focus-gap-analyses/data/rating-history.json">change history</a>. Follow new changes with the <a href="https://bnelford.github.io/focus-gap-analyses/feed.xml">RSS feed</a>.</p>
   </div></main>
 </div>
 

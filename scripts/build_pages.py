@@ -620,7 +620,7 @@ def lookup_history(events: list[dict]) -> str:
     return f'<details><summary>{label}</summary><ul class="lk-hist">{"".join(items)}</ul></details>'
 
 
-def lookup_parts(rows: list[dict], events: list[dict]) -> dict[str, str]:
+def lookup_parts(rows: list[dict], events: list[dict], providers: dict[str, dict]) -> dict[str, str]:
     """The provider cards and filter options for the lookup page."""
     def a(v: str) -> str:
         return html.escape(v, quote=True)
@@ -634,12 +634,14 @@ def lookup_parts(rows: list[dict], events: list[dict]) -> dict[str, str]:
         if status not in statuses:
             statuses.append(status)
         variant = BAND_VARIANTS[status]
+        category, docs = providers[r["id"]]["category"], providers[r["id"]].get("focus_docs_url", "")
         # The report's own title carries the full name, such as Amazon Web Services for AWS.
         h1 = re.search(r"^# (.+)$", read(f"analyses/{r['stem']}.md"), re.M)
         search = " ".join([r["provider"], r["note"], r["id"], re.split(r"\bFOCUS\b", h1.group(1))[0] if h1 else ""])
         search = re.sub(r"\s(and|as a|&)\s*$", "", search)
         data = {"id": r["id"], "name": r["provider"], "search": search, "status": status, "overall": overall,
                 "variant": variant, "run": r["analysis_run"],
+                "category": category, "docs": docs,
                 # Only providers with two rows need the note to tell them apart.
                 "surface": r["note"] if names.count(r["provider"]) > 1 else "",
                 **{d.replace("_", "-"): r["ratings"][d] for d in ratings.DIMENSIONS}}
@@ -648,7 +650,7 @@ def lookup_parts(rows: list[dict], events: list[dict]) -> dict[str, str]:
             f'<div class="bf-cell--{SCORE_VARIANTS[r["ratings"][d]]}"><dt>{DIMENSION_LABELS[d]}</dt><dd>{r["ratings"][d]}</dd></div>'
             for d in ratings.DIMENSIONS)
         cards.append(
-            f'<li class="lk-card"{attrs}>'
+            f'<li class="lk-card"{attrs}><p class="lk-cat">{html.escape(category)}</p>'
             f'<h2 id="n-{a(r["id"])}"><a href="analyses/{quote(r["stem"])}.html">{html.escape(r["provider"])}</a></h2>'
             f'<p class="lk-note">{html.escape(r["note"])}</p>'
             f'<span class="bf-status bf-status--{variant} bf-status--dot">{html.escape(overall)}</span>'
@@ -656,6 +658,7 @@ def lookup_parts(rows: list[dict], events: list[dict]) -> dict[str, str]:
             f'<div class="lk-foot"><p>Analysis run <time datetime="{r["analysis_run"]}">{long_date(r["analysis_run"])}</time></p>'
             f'<button class="bf-btn bf-btn--ghost bf-btn--sm lk-pick lk-js" type="button" aria-pressed="false"'
             f' aria-describedby="n-{a(r["id"])}">Compare</button></div>'
+            + (f'<p class="lk-docs"><a href="{a(docs)}">Provider\u2019s FOCUS documentation</a></p>' if docs else "")
             + lookup_history([e for e in events if e["id"] == r["id"]]) + "</li>")
     dims = "".join(
         f'<label class="bf-field"><span>{DIMENSION_LABELS[d]}</span><select class="bf-select" name="{d}"'
@@ -663,6 +666,8 @@ def lookup_parts(rows: list[dict], events: list[dict]) -> dict[str, str]:
         + "".join(f"<option>{s}</option>" for s in ratings.SCORES) + "</select></label>"
         for d in ratings.DIMENSIONS)
     return {"cards": "\n".join(cards), "dimensions": dims,
+            "categories": "".join(f"<option>{html.escape(c)}</option>"
+                                  for c in sorted({p["category"] for p in providers.values()})),
             "statuses": "".join(f"<option>{html.escape(s)}</option>" for s in statuses)}
 
 
@@ -823,6 +828,7 @@ def build(expected: int) -> int:
 
     try:
         rows, events = ratings.load_current(), ratings.load_events()
+        providers = ratings.load_providers(rows)
         pending = ratings.unrecorded(rows, events)
     except ratings.RatingsError as exc:
         raise BuildError(str(exc)) from exc
@@ -841,7 +847,7 @@ def build(expected: int) -> int:
 
     b.build_index_page(DASHBOARD_SRC, "index.html")
     b.build_index_page(BY_COMPANY_SRC, "by-company.html")
-    b.build_index_page(LOOKUP_SRC, "lookup.html", lookup_parts(rows, events))
+    b.build_index_page(LOOKUP_SRC, "lookup.html", lookup_parts(rows, events, providers))
 
     b.build_md_page(DISCLAIMER_SRC, "DISCLAIMER.html", "disclaimer", "About", " | " + SECTION_TITLE,
                     [("index.html", "Gap analyses")], BLOB_URL + DISCLAIMER_SRC)
@@ -858,7 +864,7 @@ def build(expected: int) -> int:
         if src.stem not in b.bands:
             b.warnings.append(f"analyses/{src.name}: no band on the dashboard scorecard")
 
-    b.write("data/ratings.json", ratings.published_ratings(rows))
+    b.write("data/ratings.json", ratings.published_ratings(rows, providers))
     b.write("data/rating-history.json", ratings.published_history(events))
     b.write("feed.xml", rating_feed(rows, events))
     b.write("llms.txt", llms_txt(b, len(sources)))

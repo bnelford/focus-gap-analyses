@@ -37,16 +37,18 @@
   function filter() {
     var words = form.elements.q.value.split(/\s+/).map(squash).filter(Boolean);
     var status = form.elements.status.value;
+    var category = form.elements.category.value;
     var shown = 0;
     cards.forEach(function (c) {
       var ok = words.every(function (w) { return matches(c, w); }) &&
         (!status || c.dataset.status === status) &&
+        (!category || c.dataset.category === category) &&
         dims.every(function (d) { return !d.value || c.getAttribute('data-' + d.dataset.dim) === d.value; });
       c.hidden = !ok;
       if (ok) shown++;
     });
     $('lk-count').textContent = shown ? shown + ' of ' + cards.length + ' ratings' : 'No ratings match. Try a shorter name or reset the filters.';
-    $('lk-reset').hidden = !(words.length || status || dims.some(function (d) { return d.value; }));
+    $('lk-reset').hidden = !(words.length || status || category || dims.some(function (d) { return d.value; }));
   }
 
   function sort() {
@@ -124,6 +126,14 @@
       a.href = c.querySelector('h2 a').getAttribute('href');
       a.setAttribute('aria-label', c.dataset.name + ' report');
     });
+    if (chosen.some(function (c) { return c.dataset.docs; })) {
+      row('FOCUS docs', function (td, c) {
+        if (!c.dataset.docs) { td.textContent = 'None listed'; return; }
+        var a = td.appendChild(el('a', 'Open'));
+        a.href = c.dataset.docs;
+        a.setAttribute('aria-label', c.dataset.name + ' FOCUS documentation');
+      });
+    }
   }
 
   function setPicked(next) { picked = next; renderCompare(); save(); }

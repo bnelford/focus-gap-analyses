@@ -22,6 +22,7 @@ Open a [new data generator issue](https://github.com/bnelford/focus-gap-analyses
 - Do not add logos or official-looking footers.
 - If you work for the vendor, say so in your issue or pull request.
 - Keep the "Analysis run" date accurate. Update it when you update the reading.
+- If you change a rating or a run date, run `python3 scripts/ratings.py record` and commit the result.
 
 ## Review
 
